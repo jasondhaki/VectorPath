@@ -31,7 +31,7 @@ export async function askGemini(o: { key: string; model: string; role: PublicRol
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: publicChatPrompt(o.role) }] },
         contents: o.turns.map((t) => ({ role: t.from === "you" ? "user" : "model", parts: [{ text: t.text }] })),
-        generationConfig: { maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } },
+        generationConfig: { maxOutputTokens: 2048 },
         safetySettings: SAFETY,
       }),
       cache: "no-store",
