@@ -17,9 +17,9 @@ export default defineConfig({
   timeout: 60_000,
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
-    { name: "w375", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "mobile.spec.ts", "journeys.spec.ts"], use: { ...desktop, viewport: { width: 375, height: 812 } } },
+    { name: "w375", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "mobile.spec.ts", "journeys.spec.ts", "account.spec.ts", "move.spec.ts"], use: { ...desktop, viewport: { width: 375, height: 812 } } },
     { name: "w1024", testMatch: ["shell.spec.ts", "rail.spec.ts"], use: { ...desktop, viewport: { width: 1024, height: 768 } } },
-    { name: "w1440", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "wide.spec.ts", "journeys.spec.ts"], use: { ...desktop, viewport: { width: 1440, height: 900 } } },
+    { name: "w1440", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "wide.spec.ts", "journeys.spec.ts", "account.spec.ts", "move.spec.ts"], use: { ...desktop, viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: `npx next build && npx next start -p ${PORT}`,
@@ -28,6 +28,13 @@ export default defineConfig({
     timeout: 300_000,
     env: {
       NEXT_DIST_DIR: ".next-e2e",
+      NEXT_PUBLIC_APP_URL: `http://localhost:${PORT}`,
+      // The same server under a second name stands in for the previous address (move.spec.ts).
+      NEXT_PUBLIC_OLD_ORIGIN: `http://127.0.0.1:${PORT}`,
+      // Empty, so keys in a local settings file are never used by tests.
+      ADZUNA_APP_ID: "",
+      ADZUNA_APP_KEY: "",
+      GEMINI_API_KEY: "",
       DATA_MODE: "fixtures",
       LLM_MODE: "mock",
       PERSONAL_LLM_ENABLED: "false",

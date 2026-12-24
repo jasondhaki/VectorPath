@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BookOpen, CalendarRange, ChartColumn, Compass, FileSearch, ListChecks, Route, Signpost } from "lucide-react";
+import { BookOpen, CalendarRange, ChartColumn, Compass, FileSearch, ListChecks, MessageCircle, Route, Signpost, UserRound } from "lucide-react";
 import { FEATURES } from "@/lib/config/features";
 
 type FeatureKey = keyof typeof FEATURES;
@@ -28,8 +28,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: "plan", label: "Plan", icon: CalendarRange, path: "/p/[profileId]/plan", built: true, sidebar: false, mobile: "bar" },
   { key: "paths", label: "Paths", icon: Route, path: "/p/[profileId]/paths", built: true, feature: "paths", sidebar: true, mobile: "bar" },
   { key: "compare", label: "Compare a job", icon: FileSearch, path: "/p/[profileId]/compare", built: true, feature: "jobCompare", sidebar: true, mobile: "menu" },
+  { key: "advisor", label: "AI chat", icon: MessageCircle, path: "/p/[profileId]/advisor", built: true, feature: "advisor", sidebar: true, mobile: "menu" },
   { key: "market", label: "Market", icon: ChartColumn, path: "/market/[country]", built: true, feature: "marketPulse", sidebar: true, mobile: "menu" },
   { key: "methodology", label: "Methodology", icon: BookOpen, path: "/methodology", built: true, sidebar: true, mobile: "menu" },
+  { key: "account", label: "Account", icon: UserRound, path: "/account", built: true, sidebar: true, mobile: "menu" },
 ];
 
 export interface ShellContext {

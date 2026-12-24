@@ -113,7 +113,7 @@ test("reduced motion stops the shipped animate-spin rule", async ({ browser, bas
   expect(parseFloat(reduced.duration)).toBeLessThanOrEqual(0.001);
 });
 
-for (const path of ["/", MISSING_PATH, "/new", "/methodology", "/privacy", "/market/US", ...["", "/skills", "/roles", "/roles/51-8021.00", "/roles/51-8021.00/plan", "/plan", "/paths", "/compare"].map((p) => `${PERSONA}${p}`)]) {
+for (const path of ["/", MISSING_PATH, "/new", "/account", "/methodology", "/privacy", "/market/US", ...["", "/skills", "/roles", "/roles/51-8021.00", "/roles/51-8021.00/plan", "/plan", "/paths", "/compare", "/advisor"].map((p) => `${PERSONA}${p}`)]) {
   test(`axe WCAG A/AA (incl. color-contrast) has no violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await ready(page);

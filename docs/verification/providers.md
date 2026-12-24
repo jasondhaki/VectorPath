@@ -194,6 +194,36 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
 
 ---
 
+## Added 2026-12-24
+
+### Neon Auth and Data API
+
+- URLs: <https://neon.com/docs/auth/overview>, <https://neon.com/docs/auth/reference/nextjs-server>, <https://neon.com/docs/data-api/access-control>. Checked 2026-12-24. Package `@neon/auth` 0.9.0.
+- Free up to 60,000 monthly active users. Shared email sending is rate-limited; email verification is off. The library cannot send password-reset links itself yet.
+- Live check 2026-12-24 with two throwaway accounts, since deleted: 23 of 23 passed. They covered isolation between accounts, cross-origin refusal, cookie flags, sign-out ending copied cookies, and deletion leaving no rows.
+- Status: **verified** for the demo. Owner: project owner.
+
+### Jobicy remote jobs feed
+
+- URLs: <https://jobicy.com/api/jobs>, <https://jobi.cy/apidocs>. Checked 2026-12-24. No key.
+- Fair use: credit Jobicy, keep its job URLs, cache, poll at most once an hour, no misrepresentation. Use in other products needs no individual permission.
+- Its country filter is loose: `bangladesh` returns the wider `apac` group, mostly ads limited to the Philippines, Australia or Singapore. The app filters on each ad's own region list.
+- Status: **verified** for display. Not evidence of demand. Owner: project owner.
+
+### Free courses
+
+- Microsoft Learn catalog API, OpenStax books API and individual MIT OpenCourseWare pages, checked 2026-12-24: every linked title is listed as current and its page responds without payment or sign-in. The Open University's OpenLearn blocks automated checks, so only its search page is linked.
+
+### Gemini and Adzuna free keys, rechecked 2026-12-25
+
+- Gemini terms (<https://ai.google.dev/gemini-api/terms>, effective 2026-03-23): unpaid content may improve Google products and be read by reviewers; no personal information; only paid keys for visitors in the EEA, Switzerland and the UK; users must be 18 or older, and apps must not be likely to be used by under-18s. The terms also describe the service as for professional or business use, not consumer use.
+- Models: `gemini-3.5-flash-lite` and `gemini-3.8-flash` are stable and free of charge on the standard tier. On the live site, two `gemini-3.8-flash` questions took 25 seconds and more than 30 (timed out), so the chat uses `gemini-3.5-flash-lite`. `gemini-2.5-flash` was shut down on 2026-12-01.
+- Adzuna terms (<https://developer.adzuna.com/docs/terms_of_service>): showing ads and Jobsworth estimates with labels, to everyone, is free. Vacancy counts, average salaries, full descriptions and pages behind a login need a commercial licence. No caching limit is stated; ads must be refreshed regularly.
+- Live Adzuna ads include amounts such as 12, which cannot be yearly, and the response has no pay period. The page therefore shows advertised amounts without one.
+- `max_days_old` and `sort_by=date` are used but were not in the readable Adzuna pages; the interactive reference could not be read.
+
+---
+
 ## Implications for implementation
 
 1. **The personal LLM stays disabled.** Keep `PERSONAL_LLM_ENABLED=false` and `LLM_MODE=mock` (tests) until the owner approves Groq. Approval covers enabling ZDR, US data location, free quota and model. Until then only manual entry and deterministic fallback are used (I05).

@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PublicShell } from "@/components/layout/public-shell";
 import { GrowthChart } from "@/components/market/growth-chart";
+import { LocalJobs } from "@/components/market/local-jobs";
+import { RemoteJobs } from "@/components/market/remote-jobs";
 import { panelClass } from "@/components/shared/controls";
 import { formatDate } from "@/components/shared/format";
 import { PageHeader } from "@/components/shared/page-header";
-import { COUNTRY_NAMES, IN_COUNTRY, NO_FORECAST, NO_JOBS } from "@/lib/config/regions";
+import { COUNTRY_NAMES, IN_COUNTRY, NO_FORECAST } from "@/lib/config/regions";
 import { COUNTRY_CODES, type Country } from "@/lib/domain/match/engine";
 import { SECTORS } from "@/lib/domain/match/reference";
 import { MACRO } from "@/lib/services/demo";
@@ -68,9 +70,13 @@ export default async function Page({ params }: Props) {
           </dl>
         )}
       </section>
+      <section aria-labelledby="adzuna" className="mt-12">
+        <h2 id="adzuna" className="mb-3 scroll-mt-8 text-xl font-semibold">Jobs and salaries</h2>
+        <LocalJobs country={country} />
+      </section>
       <section aria-labelledby="jobs" className="mt-12">
-        <h2 id="jobs" className="mb-3 text-xl font-semibold">Job ads and pay</h2>
-        <p className="max-w-[68ch] text-foreground-secondary">{NO_JOBS[country]}</p>
+        <h2 id="jobs" className="mb-3 scroll-mt-8 text-xl font-semibold">Remote job ads</h2>
+        <RemoteJobs country={country} />
       </section>
       <p className="mt-10 text-sm text-muted-foreground">World Bank, WDI updated {formatDate(MACRO.wdiVintage)} and GEP {formatDate(MACRO.gepVintage)}. Recorded {formatDate(MACRO.recordedOn)}.</p>
     </PublicShell>

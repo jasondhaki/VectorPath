@@ -24,7 +24,7 @@ test("sidebar is 240 px with visible labels, links and the current page marked",
   expect(Math.round(must(await aside.boundingBox(), "aside box").width)).toBe(240);
   // Every destination exists, so nothing is dimmed and no legend is shown.
   await expect(aside.getByText(/^Dimmed items/)).toHaveCount(0);
-  await expect(aside.locator("nav li a")).toHaveCount(7);
+  await expect(aside.locator("nav li a")).toHaveCount(9);
   await expect(aside.locator("nav a[aria-current='page']")).toHaveAttribute("href", PERSONA);
   const firstLabel = aside.locator("nav li").first().locator("span").nth(0);
   await expect(firstLabel).toBeVisible();

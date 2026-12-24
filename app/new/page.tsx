@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <PublicShell cta={false}>
       <div className="mx-auto max-w-3xl">
-        <PageHeader title="Enter your skills">A past job or a few skills is enough to start. Everything you enter stays in this browser: there is no account and nothing is uploaded.</PageHeader>
+        <PageHeader title="Enter your skills">A past job or a few skills is enough to start. Everything stays in this browser unless you choose to save it to an account.</PageHeader>
         <NewProfile />
       </div>
     </PublicShell>

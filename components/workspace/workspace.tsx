@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { createContext, useContext, useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useAccountSync } from "@/components/account/sync";
 import { AppShell } from "@/components/layout/app-shell";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
@@ -36,6 +37,7 @@ export function WorkspaceProvider({ profileId, demo, macro, children }: Props) {
   const [saveFailed, setSaveFailed] = useState(false);
   const reference = useReference();
   useEffect(() => rememberProfile(profileId), [profileId]);
+  const syncProblem = useAccountSync(demo === null);
   const profile = useMemo(() => (demo ? { ...demo, ...preview } : (own ?? null)), [demo, preview, own]);
   const ref = reference.status === "ready" ? reference.ref : null;
 
@@ -56,10 +58,11 @@ export function WorkspaceProvider({ profileId, demo, macro, children }: Props) {
       <EmptyState
         headingLevel={1}
         title="No profile in this browser yet"
-        reason="Enter your skills to see where they fit. Your profile is stored only in this browser, so it does not follow you to another device."
+        reason="Enter your skills to see where they fit. If you saved a profile to an account on another device, sign in to open it here."
         action={
           <>
             <Link href="/new" className={stateActionClass}>Enter your skills</Link>
+            <Link href="/account" className={stateSecondaryActionClass}>Sign in</Link>
             <Link href="/#demo-profiles" className={stateSecondaryActionClass}>Try a demo profile</Link>
           </>
         }
@@ -82,7 +85,7 @@ export function WorkspaceProvider({ profileId, demo, macro, children }: Props) {
 
   return (
     <AppShell
-      profile={profile ? { id: profileId, label: profile.name, country: profile.country, coverage: "Job ads unavailable" } : null}
+      profile={profile ? { id: profileId, label: profile.name, country: profile.country, coverage: "Sector growth, no posting counts" } : null}
       controls={profile && <ProfileControls profile={profile} update={update} />}
       notice={
         demo ? (
@@ -92,6 +95,8 @@ export function WorkspaceProvider({ profileId, demo, macro, children }: Props) {
           </p>
         ) : saveFailed ? (
           <p role="alert">This browser refused to save your last change. It may be in private mode or out of storage.</p>
+        ) : syncProblem ? (
+          <p role="alert">{syncProblem} <Link href="/account" className="font-medium text-foreground underline underline-offset-4">Open your account</Link></p>
         ) : null
       }
     >

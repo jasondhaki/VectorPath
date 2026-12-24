@@ -30,7 +30,7 @@ export function BrowserData() {
           </div>
           <dialog ref={dialog} aria-labelledby="delete-title" className="m-auto max-w-md rounded-lg border border-border bg-popover p-6 text-popover-foreground backdrop:bg-scrim">
             <h2 id="delete-title" className="text-lg font-semibold">Delete your data?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">Your profile and plan progress will be removed from this browser. No copy exists anywhere else, so this cannot be undone.</p>
+            <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">Your profile and plan progress will be removed from this browser, and this cannot be undone here. A copy saved to an account stays until you delete it on the account page.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button type="button" onClick={() => { const ok = deleteBrowserData(); dialog.current?.close(); setMessage(ok ? "Your data was deleted from this browser." : "The browser blocked the deletion. Clear this site’s data in your browser settings."); }} className={stateActionClass}>Delete my data</button>
               <button type="button" onClick={() => dialog.current?.close()} className={stateSecondaryActionClass}>Keep it</button>

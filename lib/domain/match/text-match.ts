@@ -58,3 +58,34 @@ export function matchText(ref: Reference, text: string): TextCandidate[] {
     .filter((h) => !hits.some((o) => o !== h && o.start <= h.start && o.end >= h.end && o.end - o.start > h.end - h.start))
     .sort((a, b) => a.start - b.start || (a.id < b.id ? -1 : 1));
 }
+
+export interface TitleCandidate { soc: string; title: string; via: string; quote: string }
+const MAX_TITLES = 6;
+
+/** Job titles named in the text, matched against official and alternative O*NET titles. Suggestions only: the person confirms each. */
+export function matchTitles(ref: Reference, titles: Readonly<Record<string, readonly string[]>>, text: string): TitleCandidate[] {
+  const lower = text.toLowerCase();
+  const word = /[\p{L}\p{N}]/u;
+  const hits: { soc: string; title: string; via: string; at: number }[] = [];
+  for (const role of ref.roles.values()) {
+    let best: { via: string; at: number } | null = null;
+    for (const name of [role.title, ...(titles[role.soc] ?? [])]) {
+      // "Chief Executive Officer (CEO)" is matched by its words. One-word titles ("Driver", "Manager") are too vague to suggest.
+      const via = name.replace(/\s*\([^)]*\)/g, "").trim();
+      if (!/\s/.test(via)) continue;
+      const needle = via.toLowerCase();
+      for (let at = lower.indexOf(needle); at !== -1; at = lower.indexOf(needle, at + 1)) {
+        if (word.test(lower[at - 1] ?? "") || word.test(lower[at + needle.length] ?? "")) continue;
+        if (best === null || via.length > best.via.length) best = { via, at };
+        break;
+      }
+    }
+    if (best) hits.push({ soc: role.soc, title: role.title, ...best });
+  }
+  return hits
+    // "Maintenance Technician" inside "Industrial Maintenance Technician" is the same mention: keep the more specific one.
+    .filter((h) => !hits.some((o) => o.via.length > h.via.length && o.at <= h.at && o.at + o.via.length >= h.at + h.via.length))
+    .sort((a, b) => a.at - b.at || (a.soc < b.soc ? -1 : 1))
+    .slice(0, MAX_TITLES)
+    .map(({ soc, title, via, at }) => ({ soc, title, via, quote: quoteAround(text, at, at + via.length) }));
+}

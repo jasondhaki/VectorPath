@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ErrorState } from "@/components/shared/error-state";
-import { inputClass, linkClass } from "@/components/shared/controls";
+import { inputClass, linkClass, panelClass } from "@/components/shared/controls";
 import { LoadingState, stateActionClass } from "@/components/shared/state-panel";
-import { HeldRoles, OwnSkills } from "@/components/skills/profile-editor";
+import { CvImport, HeldRoles, OwnSkills } from "@/components/skills/profile-editor";
 import { HOUR_CHOICES, isCountry } from "@/components/workspace/profile-controls";
 import { BROWSER_PROFILE_ID, saveProfile, useBrowserProfile } from "@/components/workspace/profile-store";
 import { useReference } from "@/components/workspace/use-reference";
@@ -41,6 +41,11 @@ export function NewProfile() {
   return (
     <form className="space-y-12" onSubmit={(e) => { e.preventDefault(); submit(); }} onKeyDown={(e) => { if (e.key === "Enter" && e.target instanceof HTMLInputElement) e.preventDefault(); }}>
       {existing && <p className="rounded-lg border border-input bg-card p-4 text-sm">This browser already has a profile named {existing.name}. Creating a new one replaces it. <Link href={`/p/${BROWSER_PROFILE_ID}`} className={linkClass}>Open the existing profile</Link></p>}
+      <section aria-labelledby="cv" className={`${panelClass} p-5`}>
+        <h2 id="cv" className="text-xl font-semibold">Start from your CV</h2>
+        <p className="mb-5 mt-1 max-w-[68ch] text-sm text-foreground-secondary">This finds job titles and tools named in it, and you choose what to keep. You can also skip this and fill in the form below.</p>
+        <CvImport refData={ref} profile={draft} update={update} />
+      </section>
       <section aria-labelledby="about">
         <h2 id="about" className="mb-4 text-xl font-semibold">About you</h2>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -64,7 +69,7 @@ export function NewProfile() {
       <div>
         {problem && <p role="alert" className="mb-4 text-sm font-medium text-destructive">{problem}</p>}
         <button type="submit" className={stateActionClass}>Show my opportunities</button>
-        <p className="mt-3 text-sm text-muted-foreground">Saved in this browser only. <Link href="/privacy" className={linkClass}>Export or delete it any time</Link></p>
+        <p className="mt-3 text-sm text-muted-foreground">Saved in this browser, and in your account if you are signed in. <Link href="/privacy" className={linkClass}>Export or delete it any time</Link></p>
       </div>
     </form>
   );

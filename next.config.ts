@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  // API routes read these at run time (lib/services/reference.ts).
+  outputFileTracingIncludes: { "/api/*": ["./public/reference/titles.json", "./public/reference/roles/*.json"] },
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
 };
 

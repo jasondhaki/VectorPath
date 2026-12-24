@@ -15,8 +15,9 @@ export function PublicShell({ children, cta = true }: { children: ReactNode; cta
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 md:px-8">
           <Brand />
           <nav aria-label="Site" className="ml-auto flex items-center gap-1 text-sm font-medium sm:gap-2">
-            <Link href="/methodology" className="inline-flex min-h-11 items-center rounded-md px-3 text-foreground-secondary hover:bg-raised hover:text-foreground">Methodology</Link>
+            <Link href="/methodology" className="inline-flex min-h-11 items-center rounded-md px-3 text-foreground-secondary hover:bg-raised hover:text-foreground max-sm:hidden">Methodology</Link>
             <Link href="/privacy" className="inline-flex min-h-11 items-center rounded-md px-3 text-foreground-secondary hover:bg-raised hover:text-foreground max-sm:hidden">Privacy</Link>
+            <Link href="/account" className="inline-flex min-h-11 items-center rounded-md px-3 text-foreground-secondary hover:bg-raised hover:text-foreground">Account</Link>
             {cta && <ResumeLink />}
           </nav>
         </div>

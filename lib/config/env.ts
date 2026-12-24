@@ -10,6 +10,8 @@ export const envSchema = z.object({
   TEST_DATABASE_URL: optional,
   SESSION_SECRET: optional,
   NEXT_PUBLIC_APP_URL: z.url().default("http://localhost:3000"),
+  /** The previous public address, if the site moved (D31). Read in lib/config/move.ts. */
+  NEXT_PUBLIC_OLD_ORIGIN: z.url().optional(),
   DATA_MODE: z.enum(["live", "fixtures"]).default("fixtures"),
   LLM_MODE: z.enum(["live", "mock"]).default("mock"),
   PERSONAL_LLM_ENABLED: flag,
@@ -18,7 +20,7 @@ export const envSchema = z.object({
   GROQ_API_KEY: optional,
   GEMINI_TIER: z.enum(["unpaid", "paid"]).default("unpaid"),
   GEMINI_API_KEY: optional,
-  LLM_GENERAL_MODEL: z.string().min(1).default("gemini-2.5-flash"),
+  LLM_GENERAL_MODEL: z.string().min(1).default("gemini-3.5-flash-lite"),
   EMBEDDING_MODEL: z.string().min(1).default("gemini-embedding-001"),
   // Database columns are vector(768); any other dimension needs re-embedding and a migration (I13).
   EMBEDDING_DIM: z.coerce.number().pipe(z.literal(768)).default(768),
@@ -32,6 +34,10 @@ export const envSchema = z.object({
   ADZUNA_LIMIT_MONTH: z.coerce.number().int().nonnegative().max(2300).default(2300),
   LIGHTCAST_CLIENT_ID: optional,
   LIGHTCAST_CLIENT_SECRET: optional,
+  // Optional accounts (D28). All three or none; without them the app stays browser-only.
+  NEON_AUTH_BASE_URL: z.url().optional(),
+  NEON_DATA_API_URL: z.url().optional(),
+  NEON_AUTH_COOKIE_SECRET: z.string().min(32).optional(),
   CV_ANALYZE_DAILY_CAP: z.coerce.number().int().positive().optional(),
 }).superRefine((env, ctx) => {
   // Live model processing fails closed without a global analysis cap (CLAUDE.md §6).

@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-25 — AI chat and Adzuna jobs
+
+- The AI chat now answers general questions about jobs, skills and learning, using Google Gemini's free tier (D32). It never receives a profile, CV or score. It is for adults and is not offered in the UK, the EEA or Switzerland.
+- Market and role pages show current Adzuna ads for India, the United Kingdom and the United States, with advertised pay or a labelled Adzuna Jobsworth estimate.
+- Job counts and average salaries are left out, because showing them needs a commercial Adzuna licence.
+
+## 2026-12-25 — New address
+
+- The site is now at vectorpath-career.vercel.app. The old address, vectorpath-three.vercel.app, was removed the same day, so old links no longer open. Accounts work as before, after signing in once at the new address.
+
+## 2026-12-24 — Free-tier features (branch `w03-free-tier-features`)
+
+- CV files: PDF, Word and text files up to 4,000,000 bytes are read in the browser. They suggest skills and past jobs with quotes, and nothing is added until the person confirms it. The file and its text are never sent anywhere.
+- Optional accounts (D28): email and password sign-in on Neon's free plan. The profile and plan progress follow the person between devices; CV quotes are left out. Accounts can be deleted from the account page. There is no password reset yet.
+- Remote job ads from Jobicy on market and role pages (D29), limited to ads open to people in the chosen country. They never change a score.
+- Starting courses for 39 skills, up from 7: Microsoft Learn, OpenStax and MIT OpenCourseWare. Links were checked; no subject expert reviewed them.
+- Questions about each role, answered by recalculating the score with one thing changed. No language model is involved.
+- Shown but not working yet (D30): AI chat, job counts and salaries, future outlook and the accuracy benchmark. Each says it is not connected and shows no made-up answer or figure. The chat page also offers the questions the score formula can answer.
+- No tracker unit is completed by this work.
+
 ## 2026-12-24 — Public demo slice (branch `w02-demo-slice`)
 
 - New UI: landing page, four fictional demo profiles, skills, opportunities, role detail, learning plan, career paths, job comparison, market, methodology and privacy pages, plus a profile the visitor creates and can export or delete.

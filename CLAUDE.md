@@ -34,7 +34,7 @@ Read these operational documents at the start of every session:
 4. **Evidence and confirmation.** Extracted items have verified quotes; occupation inference and self-report are labeled separately. Final personalized matching uses confirmed inputs.
 5. **One scoring model.** The normalized, versioned Opportunity formula lives only in the architecture/domain implementation. No probability-of-employment claim, no LLM score and no undocumented personality factor.
 6. **Facts, estimates and projections differ.** Real source dates/periods accompany external facts; calculated scores/hours identify model assumptions. Missing market data is not zero and is never invented.
-7. **Personal processing is restricted.** CV/JD text, quotes, extracted phrases and profile-derived selections never fall back to an unapproved general unpaid model/embedding endpoint. No safe approved processor means manual entry or deterministic fallback. Approved processor = paid Gemini only (`GEMINI_TIER=paid` + key + `LLM_MODE=live`); otherwise the deterministic local engine handles personal tasks. Unpaid Gemini receives public, non-personal, offline reference data only ([architecture §12](architecture_astra.md)).
+7. **Personal processing is restricted.** CV/JD text, quotes, extracted phrases and profile-derived selections never fall back to an unapproved general unpaid model/embedding endpoint. No safe approved processor means manual entry or deterministic fallback. Approved processor = paid Gemini only (`GEMINI_TIER=paid` + key + `LLM_MODE=live`); otherwise the deterministic local engine handles personal tasks. Unpaid Gemini receives public, non-personal, offline reference data, plus the general AI chat approved in D32 (typed questions only, never a profile, CV or score) ([architecture §12](architecture_astra.md)).
 8. **Boundaries:** external data in [`lib/integrations/`](lib/integrations/); generative models in [`lib/llm/`](lib/llm/); embeddings in [`lib/embeddings/`](lib/embeddings/); Prisma in [`lib/db/`](lib/db/); pure math in [`lib/domain/`](lib/domain/); orchestration in [`lib/services/`](lib/services/).
 9. **No live tests or demo dependency.** Tests block third-party traffic on server and browser. Persona browsing uses immutable snapshots/pure local calculations, never live providers/models. Fixture market facts must be lawful recorded responses.
 10. **Honest learning estimates.** Complete gap/prerequisite workload drives Reach/plans/paths. Courses do not satisfy licensing or guarantee a job. Interest affinity is separate from the baseline score.
@@ -103,7 +103,7 @@ U01 records names and safe defaults in [`.env.example`](.env.example). Humans pl
 | PERSONAL_LLM_ENABLED | false; Groq is optional and unused in free demo mode |
 | LLM_PERSONAL_PROVIDER, LLM_PERSONAL_MODEL | Approved personal processor/model; no automatic general fallback |
 | GROQ_API_KEY | Candidate personal-provider secret if approved |
-| LLM_GENERAL_MODEL | Generation model id (gemini-2.5-flash) from validated configuration |
+| LLM_GENERAL_MODEL | Generation model id (gemini-3.5-flash-lite) from validated configuration |
 | EMBEDDING_MODEL, EMBEDDING_DIM, EMBEDDING_TASK_TYPE | Pinned reference embedding identity; dimension 768 after capability check |
 | ADZUNA_APP_ID, ADZUNA_APP_KEY | One team account; optional when data unavailable |
 | ADZUNA_LIMIT_MINUTE, ADZUNA_LIMIT_DAY, ADZUNA_LIMIT_WEEK, ADZUNA_LIMIT_MONTH | Effective limits at or below verified account quota and application caps |

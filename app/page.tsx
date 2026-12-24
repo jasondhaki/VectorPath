@@ -80,7 +80,7 @@ export default function HomePage() {
 
       <section aria-labelledby="private" className="mt-20 max-w-[68ch]">
         <h2 id="private" className="text-3xl font-semibold tracking-tight">Your CV stays with you</h2>
-        <p className="mt-3 leading-relaxed text-foreground-secondary">There is no account and no upload. Matching runs in your browser, and your profile is saved only there. <Link href="/privacy" className={linkClass}>See what is stored</Link></p>
+        <p className="mt-3 leading-relaxed text-foreground-secondary">Your CV file is read in your browser and never uploaded, and matching runs there too. An account is optional: it keeps your skills, not your CV. <Link href="/privacy" className={linkClass}>See what is stored</Link></p>
       </section>
     </PublicShell>
   );

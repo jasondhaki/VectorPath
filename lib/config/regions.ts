@@ -8,8 +8,8 @@ export const IN_COUNTRY: Readonly<Record<Country, string>> = { BD: "Bangladesh",
 /** Verbatim provider messages (architecture §12.5). */
 export const NO_JOBS: Readonly<Record<Country, string>> = {
   BD: "Adzuna does not publish localized job/salary feeds for BD; showing regional World Bank macroeconomic data only.",
-  IN: "No job-ad source is connected yet for India, so there are no posting counts or salaries here.",
-  GB: "No job-ad source is connected yet for the United Kingdom, so there are no posting counts or salaries here.",
-  US: "No job-ad source is connected yet for the United States, so there are no posting counts or salaries here.",
+  IN: "Adzuna job ads are shown for India, but posting counts and typical salaries are not, and none of it is part of a score.",
+  GB: "Adzuna job ads are shown for the United Kingdom, but posting counts and typical salaries are not, and none of it is part of a score.",
+  US: "Adzuna job ads are shown for the United States, but posting counts and typical salaries are not, and none of it is part of a score.",
 };
 export const NO_FORECAST: Partial<Record<Country, string>> = { GB: "GEP forecast unavailable for GBR" };
