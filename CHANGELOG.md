@@ -2,7 +2,7 @@
 
 ## 2026-12-25 — New address
 
-- The site is now at vectorpath-career.vercel.app. The old address opens the same page there and moves any profile saved only in the browser. Accounts work as before, after signing in once at the new address.
+- The site is now at vectorpath-career.vercel.app. The old address, vectorpath-three.vercel.app, was removed the same day, so old links no longer open. Accounts work as before, after signing in once at the new address.
 
 ## 2026-12-24 — Free-tier features (branch `w03-free-tier-features`)
 
