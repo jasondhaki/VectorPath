@@ -236,7 +236,7 @@ test("Adzuna ads carry their labels, and estimates are not shown as offers", asy
   await page.goto("/market/GB");
   const list = page.locator("section[aria-labelledby=adzuna]");
   await expect(list.getByRole("link", { name: "Synthetic Job 1" })).toHaveAttribute("href", "https://www.adzuna.co.uk/jobs/land/ad/1");
-  await expect(list.getByText("£30,000 to £35,000 a year", { exact: true })).toBeVisible();
+  await expect(list.getByText("Advertised pay £30,000 to £35,000", { exact: true })).toBeVisible();
   await expect(list.getByText("Estimated £28,000 a year")).toBeVisible();
   const label = list.getByRole("link", { name: "Adzuna", exact: true });
   await expect(label).toHaveCount(3);

@@ -217,8 +217,9 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
 ### Gemini and Adzuna free keys, rechecked 2026-12-25
 
 - Gemini terms (<https://ai.google.dev/gemini-api/terms>, effective 2026-03-23): unpaid content may improve Google products and be read by reviewers; no personal information; only paid keys for visitors in the EEA, Switzerland and the UK; users must be 18 or older, and apps must not be likely to be used by under-18s. The terms also describe the service as for professional or business use, not consumer use.
-- Models: `gemini-3.8-flash` is stable and free of charge on the standard tier. `gemini-2.5-flash` was shut down on 2026-12-01.
+- Models: `gemini-3.5-flash-lite` and `gemini-3.8-flash` are stable and free of charge on the standard tier. On the live site, two `gemini-3.8-flash` questions took 25 seconds and more than 30 (timed out), so the chat uses `gemini-3.5-flash-lite`. `gemini-2.5-flash` was shut down on 2026-12-01.
 - Adzuna terms (<https://developer.adzuna.com/docs/terms_of_service>): showing ads and Jobsworth estimates with labels, to everyone, is free. Vacancy counts, average salaries, full descriptions and pages behind a login need a commercial licence. No caching limit is stated; ads must be refreshed regularly.
+- Live Adzuna ads include amounts such as 12, which cannot be yearly, and the response has no pay period. The page therefore shows advertised amounts without one.
 - `max_days_old` and `sort_by=date` are used but were not in the readable Adzuna pages; the interactive reference could not be read.
 
 ---

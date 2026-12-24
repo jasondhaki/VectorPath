@@ -71,7 +71,7 @@ function Listings({ country, role }: { country: Covered; role?: { soc: string; t
       )}
       {ads.length > shown && <button type="button" onClick={() => setShown(shown + PAGE)} className={`${stateSecondaryActionClass} mt-4`}>Show {plural(Math.min(PAGE, ads.length - shown), "more ad", "more ads")}</button>}
       <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-        Total job counts and average salaries need a commercial Adzuna licence, so they are not shown.
+        Total job counts and average salaries need a commercial Adzuna licence, so they are not shown. Adzuna does not say whether advertised pay is by the hour, month or year, so check the ad.
         {role && <> <Link href={`/market/${country}#adzuna`} className={linkClass}>See the newest ads for {IN_COUNTRY[country]}</Link></>}
       </p>
     </>
@@ -79,19 +79,19 @@ function Listings({ country, role }: { country: Covered; role?: { soc: string; t
 }
 
 function Ad({ ad, country }: { ad: LocalAd; country: Covered }) {
-  const amount = ad.pay && `${money(ad.pay.min, CURRENCY[country])}${ad.pay.max ? ` to ${money(ad.pay.max, CURRENCY[country])}` : ""} a year`;
+  const amount = ad.pay && `${money(ad.pay.min, CURRENCY[country])}${ad.pay.max ? ` to ${money(ad.pay.max, CURRENCY[country])}` : ""}`;
   return (
     <li className="px-4 py-3">
       <a href={ad.url} target="_blank" rel="noopener" className={linkClass}>{ad.title}</a>
       <p className="mt-1 flex flex-wrap gap-x-5 text-sm text-foreground-secondary">
-        {ad.company && <span>{ad.company}</span>}{ad.place && <span>{ad.place}</span>}{ad.pay && !ad.pay.estimated && <span>{amount}</span>}<span className="text-muted-foreground">{formatDate(ad.posted)}</span>
+        {ad.company && <span>{ad.company}</span>}{ad.place && <span>{ad.place}</span>}{ad.pay && !ad.pay.estimated && <span>Advertised pay {amount}</span>}<span className="text-muted-foreground">{formatDate(ad.posted)}</span>
       </p>
       {/* Label sizes, links and hover text are set by Adzuna's terms. */}
       <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
         <a href={SITE[country]} target="_blank" rel="noopener" className="inline-flex min-h-6 min-w-[7.5rem] items-center font-medium underline underline-offset-4 hover:text-primary">Adzuna</a>
         {ad.pay?.estimated && (
           <span className="flex flex-wrap items-center gap-x-2">
-            <span className="text-foreground-secondary">Estimated {amount}</span>
+            <span className="text-foreground-secondary">Estimated {amount} a year</span>
             <a href="https://www.adzuna.co.uk/jobs/salary-predictor.html" title="Salary estimate powered by Adzuna Jobsworth" target="_blank" rel="noopener" className="inline-flex min-h-6 items-center gap-1.5 underline underline-offset-4 hover:text-primary"><Calculator aria-hidden className="size-5" />Adzuna Jobsworth</a>
           </span>
         )}

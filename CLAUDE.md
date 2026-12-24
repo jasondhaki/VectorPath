@@ -103,7 +103,7 @@ U01 records names and safe defaults in [`.env.example`](.env.example). Humans pl
 | PERSONAL_LLM_ENABLED | false; Groq is optional and unused in free demo mode |
 | LLM_PERSONAL_PROVIDER, LLM_PERSONAL_MODEL | Approved personal processor/model; no automatic general fallback |
 | GROQ_API_KEY | Candidate personal-provider secret if approved |
-| LLM_GENERAL_MODEL | Generation model id (gemini-3.8-flash) from validated configuration |
+| LLM_GENERAL_MODEL | Generation model id (gemini-3.5-flash-lite) from validated configuration |
 | EMBEDDING_MODEL, EMBEDDING_DIM, EMBEDDING_TASK_TYPE | Pinned reference embedding identity; dimension 768 after capability check |
 | ADZUNA_APP_ID, ADZUNA_APP_KEY | One team account; optional when data unavailable |
 | ADZUNA_LIMIT_MINUTE, ADZUNA_LIMIT_DAY, ADZUNA_LIMIT_WEEK, ADZUNA_LIMIT_MONTH | Effective limits at or below verified account quota and application caps |
