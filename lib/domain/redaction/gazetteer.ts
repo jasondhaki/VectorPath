@@ -47,3 +47,21 @@ export const IN_CITIES: readonly string[] = [
   "Panaji", "Margao", "Vasco da Gama",
   "Puducherry", "Pondicherry", "Port Blair", "Kavaratti", "Silvassa", "Daman", "Diu",
 ];
+
+/** Two-letter Indian state/UT vehicle-registration style codes used in postal lines ("UP 261001"). Case-sensitive. */
+export const IN_STATE_CODES: readonly string[] = [
+  "AP", "AR", "AS", "BR", "CG", "CT", "GA", "GJ", "HR", "HP", "JH", "KA", "KL", "MP", "MH", "MN", "ML", "MZ", "NL", "OD",
+  "OR", "PB", "RJ", "SK", "TN", "TS", "TG", "TR", "UP", "UK", "UA", "WB", "AN", "CH", "DN", "DD", "DL", "JK", "LA", "LD", "PY",
+];
+
+/** Bangladeshi divisional/district towns and major Dhaka areas used before 4-digit BD postcodes. */
+export const BD_CITIES: readonly string[] = [
+  "Dhaka", "Chattogram", "Chittagong", "Khulna", "Rajshahi", "Sylhet", "Barishal", "Barisal", "Rangpur", "Mymensingh",
+  "Cumilla", "Comilla", "Gazipur", "Narayanganj", "Bogura", "Bogra", "Jashore", "Jessore", "Cox's Bazar", "Tangail",
+  "Dinajpur", "Pabna", "Kushtia", "Noakhali", "Feni", "Brahmanbaria", "Faridpur", "Jamalpur", "Kishoreganj",
+  "Narsingdi", "Savar", "Tongi", "Sirajganj", "Natore", "Naogaon", "Chapainawabganj", "Satkhira", "Bagerhat",
+  "Patuakhali", "Bhola", "Moulvibazar", "Habiganj", "Sunamganj", "Netrokona", "Sherpur", "Manikganj", "Munshiganj",
+  "Madaripur", "Gopalganj", "Chandpur", "Lakshmipur", "Rangamati", "Bandarban", "Khagrachari", "Thakurgaon",
+  "Panchagarh", "Nilphamari", "Lalmonirhat", "Kurigram", "Gaibandha", "Joypurhat", "Jhenaidah", "Magura", "Narail",
+  "Chuadanga", "Meherpur", "Pirojpur", "Jhalokathi", "Barguna",
+];

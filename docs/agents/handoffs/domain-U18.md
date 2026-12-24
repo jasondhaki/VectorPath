@@ -189,3 +189,32 @@ Must-keep lines stay green: "Team of 8, Bengaluru 2019", "Covered 20 schools, St
 | `npm run typecheck` | 0 | clean |
 | `npm run lint` | 0 | clean |
 | `npm run test:unit` | 0 | **473 passed** (15 files) |
+
+## BUG-W01-004 fixes (W02) — 2026-10-21
+
+**Gazetteer (`lib/domain/redaction/gazetteer.ts`):**
+- New `BD_CITIES`: about 70 divisional and district towns, including Dhaka, Chattogram/Chittagong, Rajshahi, Sylhet and Gazipur.
+- New `IN_STATE_CODES`: 2-letter state/UT codes (UP, MH, KA, …), matched case-sensitively.
+
+**New rules (`redact.ts`):**
+
+| Rule | What it catches | Tests (redact.test.ts "BUG-W01-004 …") |
+|---|---|---|
+| BD postcode | A BD city plus a 4-digit postcode at line end, in three forms: dash (`Dhaka-1211`), country (`…, Dhaka 1216, Bangladesh`), or comma-line (`…, Dhaka 1000`). The comma-line form excludes 1950–2099 so year lines are kept. | Room 214 hall, Room 4 Hall 2 BUET, Lalbagh, Mirpur |
+| Halls | A `Hall:` label line, or `Room N, … Hall …`. | Shahidullah Hall (line fully removed) |
+| Dotted labels | `Vill.`, `Dist.` and `P.O.` before a capitalized place now count like the `:` forms. | `Vill. Charpara, P.O. Kalihati, Dist. Tangail` |
+| IN state code | A state code + PIN at line end, after a comma (`…, UP 261001`). | `Village Rampur, Dist. Sitapur, UP 261001` |
+
+**Probes made permanent:** QA's probe-r3.ts, probe-r3b.ts and probe-r3c.ts are now in that test block, using QA's pass criteria.
+- Must-remove: 28 cases.
+- Must-keep: 23 cases. These include the probe-r3 keep list, "Hall committee member, 2019", "Organised Room 214 workshop", "Dhaka 2019 – 2021, Field Officer", "Served 1000 students in Dhaka" and "UP 2019 elections field survey".
+
+**Behaviour change:** a bare `Dhaka-1209` line is now removed as an address fragment, under the policy of erring toward redaction. The two earlier "keeps Dhaka-1209" assertions are replaced by a test that it is an address, not a phone.
+
+**Not handled:** "PO Box 1234, Nairobi" and other non-supported countries.
+
+| Command | Exit | Result |
+|---|---|---|
+| `npm run typecheck` | 0 | clean |
+| `npm run lint` | 0 | clean |
+| `npm run test:unit` | 0 | **534 passed** (16 files) |

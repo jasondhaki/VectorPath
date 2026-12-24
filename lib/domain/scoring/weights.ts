@@ -46,6 +46,15 @@ export const WEIGHTS = {
   diversity: { topN: 10, maxPerMinorGroup: 3 },
   /** §7.5 roles held for at least this many confirmed years are listed separately. */
   heldRoleMinYears: 1,
+  /** §7.3 one workload estimator (U16): gaps are items with effective coverage below this threshold. */
+  workload: {
+    gapThreshold: 0.9,
+    /** §7.3 step 3 default hours for uncovered requirements, × residual. */
+    defaultHours: { software: 20, knowledge: 30, essential: 15, transferable: 15 },
+    weeklyHours: { min: 1, max: 40, default: 8 },
+  },
+  /** §8.1 plan packing and display. */
+  plan: { phaseMaxWeeks: 3, phaseMaxActiveItems: 4, displayFirst: 12 },
 } as const;
 
 export const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));

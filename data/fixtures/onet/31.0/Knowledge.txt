@@ -1,0 +1,21 @@
+O*NET-SOC Code	Element ID	Element Name	Scale ID	Data Value	N	Standard Error	Lower CI Bound	Upper CI Bound	Recommend Suppress	Not Relevant	Date	Domain Source
+11-1011.00	2.C.1.a	Administration and Management	IM	4.78	28	0.1102	4.5564	5.0000	N	n/a	08/2023	Incumbent
+11-1011.00	2.C.1.a	Administration and Management	LV	6.50	28	0.2130	6.0666	6.9409	N	N	08/2023	Incumbent
+11-1011.00	2.C.1.b	Administrative	IM	2.42	28	0.4651	1.4662	3.3749	N	n/a	08/2023	Incumbent
+11-1011.00	2.C.1.b	Administrative	LV	2.69	28	0.8678	0.9078	4.4690	N	N	08/2023	Incumbent
+11-1011.00	2.C.2.b	Food Production	IM	1.14	27	0.1180	1.0000	1.3843	N	n/a	08/2023	Incumbent
+11-1011.00	2.C.2.b	Food Production	LV	0.40	28	0.2518	0.0000	0.9133	Y	Y	08/2023	Incumbent
+11-1011.00	2.C.3.d	Building and Construction	IM	1.83	27	0.3102	1.1952	2.4705	N	n/a	08/2023	Incumbent
+11-1011.00	2.C.3.d	Building and Construction	LV	1.55	28	0.5674	0.3838	2.7124	N	N	08/2023	Incumbent
+11-1011.00	2.C.4.d	Biology	IM	1.74	28	0.1867	1.3539	2.1199	N	n/a	08/2023	Incumbent
+11-1011.00	2.C.4.d	Biology	LV	1.26	28	0.3057	0.6324	1.8867	N	N	08/2023	Incumbent
+47-2111.00	2.C.1.a	Administration and Management	IM	3.58	20	0.2215	3.1206	4.0480	N	n/a	08/2022	Incumbent
+47-2111.00	2.C.1.a	Administration and Management	LV	3.66	20	0.3399	2.9504	4.3732	N	N	08/2022	Incumbent
+47-2111.00	2.C.1.b	Administrative	IM	2.33	19	0.1658	1.9778	2.6747	N	n/a	08/2022	Incumbent
+47-2111.00	2.C.1.b	Administrative	LV	2.35	19	0.6189	1.0461	3.6466	N	N	08/2022	Incumbent
+47-2111.00	2.C.2.b	Food Production	IM	1.09	20	0.0664	1.0000	1.2243	N	n/a	08/2022	Incumbent
+47-2111.00	2.C.2.b	Food Production	LV	0.14	20	0.1161	0.0000	0.3876	Y	Y	08/2022	Incumbent
+47-2111.00	2.C.3.d	Building and Construction	IM	3.67	20	0.6706	2.2684	5.0000	N	n/a	08/2022	Incumbent
+47-2111.00	2.C.3.d	Building and Construction	LV	4.62	20	1.1199	2.2806	6.9683	N	N	08/2022	Incumbent
+47-2111.00	2.C.4.d	Biology	IM	1.16	19	0.1148	1.0000	1.3974	N	n/a	08/2022	Incumbent
+47-2111.00	2.C.4.d	Biology	LV	0.28	19	0.2112	0.0000	0.7279	Y	Y	08/2022	Incumbent
