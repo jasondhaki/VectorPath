@@ -88,7 +88,7 @@ function Ad({ ad, country }: { ad: LocalAd; country: Covered }) {
       </p>
       {/* Label sizes, links and hover text are set by Adzuna's terms. */}
       <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <a href={SITE[country]} target="_blank" rel="noopener" className="inline-flex min-h-6 min-w-[7.5rem] items-center font-medium underline underline-offset-4 hover:text-primary">Adzuna</a>
+        <a href={SITE[country]} target="_blank" rel="noopener" className="inline-flex min-h-7 min-w-[7.5rem] items-center justify-center rounded-md border border-line-strong bg-raised font-medium underline underline-offset-4 hover:text-primary">Adzuna</a>
         {ad.pay?.estimated && (
           <span className="flex flex-wrap items-center gap-x-2">
             <span className="text-foreground-secondary">Estimated {amount} a year</span>

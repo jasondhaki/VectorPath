@@ -1,7 +1,7 @@
 "use client";
 
 import { LoaderCircle, Send } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 import { accountRequest as request } from "@/components/account/sync";
 import { useRoleAnswers } from "@/components/opportunities/role-advice";
@@ -14,7 +14,6 @@ import type { RoleMatch } from "@/lib/domain/match/engine";
 
 interface Message { from: "you" | "app"; label: string; body: ReactNode; /** Present on turns the AI has seen or written. */ turn?: ChatTurn }
 
-const ROLES = 12;
 const OFF: Readonly<Record<Exclude<ChatStatus, "ready">, string>> = {
   off: "AI chat is not switched on, so this question was not sent anywhere. The suggested questions work now.",
   region: "AI chat is not available in your region, so this question was not sent anywhere. The suggested questions work everywhere.",
@@ -37,7 +36,8 @@ export function ChatView() {
   const [problem, setProblem] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const best = set.matches.get(ranking.ranked[0]?.candidate.result.soc ?? "");
-  const roles = ranking.ranked.slice(0, ROLES).flatMap((r) => ctx.ref.roles.get(r.candidate.result.soc) ?? []);
+  // Every role, in alphabetical order: a list of this person's matches would tell the AI service something about their profile.
+  const roles = useMemo(() => [...ctx.ref.roles.values()].sort((a, b) => a.title.localeCompare(b.title)), [ctx.ref]);
 
   useEffect(() => {
     let live = true;

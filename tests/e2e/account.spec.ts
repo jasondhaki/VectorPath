@@ -207,6 +207,7 @@ test("AI chat asks for consent, sends only the question and role, and labels the
   const box = page.getByLabel("Your question");
   const send = page.getByRole("button", { name: "Send" });
   await expect(page.getByLabel("Talk about")).toBeVisible();
+  expect(await page.getByLabel("Talk about").locator("option").count()).toBeGreaterThan(900); // all roles, not this profile's matches
   await box.fill("How do I start?");
   await send.click();
   expect(sent).toEqual([]); // the browser stops the form until the box is ticked
