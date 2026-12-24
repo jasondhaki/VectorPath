@@ -99,7 +99,7 @@ export function PlanView({ soc }: { soc: string }) {
           </ol>
           <div className="mt-10 max-w-[68ch] space-y-2 text-sm leading-relaxed text-muted-foreground">
             <p>Hours are planning defaults: 20 for a tool, 30 for a knowledge area and 15 for any other skill, reduced by what is already known. Search links open results nobody at VectorPath has reviewed.</p>
-            <p>The date is when the study could be finished. It says nothing about when, or whether, someone gets hired, and it leaves out any licence or degree the job needs.</p>
+            <p>The date is when the study could be finished, rounded up to a full week. It says nothing about when, or whether, someone gets hired, and it leaves out any licence or degree the job needs.</p>
           </div>
         </>
       )}

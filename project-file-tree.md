@@ -93,6 +93,7 @@ All pages render through services. All mutations are backend-owned actions or ha
 | Planned path | URL / behavior |
 |---|---|
 | [`app/layout.tsx`](app/layout.tsx) | Root dark theme, fonts, metadata and shared providers |
+| [`app/icon.svg`](app/icon.svg) | Browser tab icon: the brand mark |
 | [`app/globals.css`](app/globals.css) | Complete token definitions, semantic mappings, base and graph styles |
 | [`app/page.tsx`](app/page.tsx) | Landing; four personas; analyze/manual entry |
 | [`app/loading.tsx`](app/loading.tsx), [`app/error.tsx`](app/error.tsx), [`app/not-found.tsx`](app/not-found.tsx) | Root loading, safe failure and not-found boundaries |

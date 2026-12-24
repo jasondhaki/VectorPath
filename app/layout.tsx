@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   title: { default: `${SITE_NAME}: career matching from your real skills`, template: `%s | ${SITE_NAME}` },
   description: "See which roles your skills already reach, what is missing, and how to study for the rest. Every score shows its working.",
+  openGraph: { siteName: SITE_NAME, type: "website" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -18,7 +18,7 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
 |---|---|---|---|---|
 | 1 | Event deadline/format (Q01) | verified (owner signed off — free demo mode): non-commercial buildfest; final paid-Gemini switch allowed | Deadline date and submission destination still unrecorded; ask before U41 | Owner / U41 |
 | 2a | Node.js LTS | verified | Node 24 (Krypton) pinned; re-check Node 26 LTS (2026-10-28) before release | Lead / U01 |
-| 2b | Next.js 16.4.2 + `proxy.ts` | verified | — | Lead / U01 |
+| 2b | Next.js 16.4.6 + `proxy.ts` | verified | — | Lead / U01 |
 | 2c | Prisma 7.10.1 + pgvector | verified | Never install `@latest` (8.0.0-rc.23) | Backend / U03 |
 | 2d | AI SDK `ai@7.0.146` + `@ai-sdk/google@4.0.101` | verified (installed, matched provider packages) | — | Domain / U17 |
 | 3 | O*NET 31.0 | verified — CC BY 4.0, modified-data attribution recorded | Download release files at U06 | Data / U06 |
@@ -48,6 +48,7 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
 
 ### 2b. Next.js
 - URLs: https://registry.npmjs.org/next/latest · https://nextjs.org/docs/app/getting-started/installation · https://nextjs.org/docs/app/api-reference/file-conventions/proxy
+- **Update 2026-12-24:** upgraded to **16.4.6** with owner approval; npm lists the advisory range as 16.0.0–16.4.4.
 - What the sources say: `latest` = **16.4.2**, with `engines.node` `>=20.9.0`. The docs say "Minimum Node.js version: 20.9". On `proxy.ts`, the docs say "The `middleware` file convention is deprecated and has been renamed to `proxy`" (version history: v16.0.0). The proxy defaults to the Node.js runtime, and "Setting the `runtime` config option in Proxy will throw an error." The docs also warn: "Always verify authentication and authorization inside each Server Function rather than relying on Proxy alone." Since Next 16, `next build` no longer runs the linter, so lint runs as a separate script.
 - Status: **verified**. Owner: lead (U01). Next action: name the file `proxy.ts` and export `proxy`. Origin/CSRF checks also run in each handler or action.
 
