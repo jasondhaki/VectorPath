@@ -7,7 +7,8 @@
 - Remote job ads from Jobicy on market and role pages (D29), limited to ads open to people in the chosen country. They never change a score.
 - Starting courses for 39 skills, up from 7: Microsoft Learn, OpenStax and MIT OpenCourseWare. Links were checked; no subject expert reviewed them.
 - Questions about each role, answered by recalculating the score with one thing changed. No language model is involved.
-- Not included: a language-model advisor, future outlook, Adzuna job counts and salaries, and the accuracy benchmark. No tracker unit is completed by this work.
+- Shown but not working yet (D30): AI chat, job counts and salaries, future outlook and the accuracy benchmark. Each says it is not connected and shows no made-up answer or figure. The chat page also offers the questions the score formula can answer.
+- No tracker unit is completed by this work.
 
 ## 2026-12-24 — Public demo slice (branch `w02-demo-slice`)
 

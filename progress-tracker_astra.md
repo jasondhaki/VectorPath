@@ -327,6 +327,7 @@ Status vocabulary: pending, building, in review, blocked, verified, approved def
 | D27 | 2026-12-24 owner: upgrade next and eslint-config-next to 16.4.6 and apply the `npm audit` fixes that need no major version change. Prisma stays at 7.10.1; its remaining advisories need Prisma 8 and a separate decision. |
 | D28 | 2026-12-24 owner: optional accounts in the demo on a free tier. Neon Auth with the Neon Data API and row-level security; guest use stays the default; CV quotes are never saved to an account; no password reset yet. |
 | D29 | 2026-12-24 owner: live job ads on a free tier. Jobicy's keyless public feed, display-only, filtered to regions that include the country; scoring is unchanged. |
+| D30 | 2026-12-24 owner: features that need a paid key or outside input (AI chat, Adzuna job counts and salaries, future outlook, benchmark) are shown in the app before they work. Each says it is not connected and shows no sample answer or figure. U12, U32, U34 and U36 stay open. |
 
 ## 11. Submission checklist
 

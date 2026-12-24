@@ -37,7 +37,7 @@ describe("nav items", () => {
   });
 
   it("sidebar keeps ui-context order and bottom bar holds Overview, Roles, Plan, Paths", () => {
-    expect(NAV_ITEMS.filter((i) => i.sidebar).map((i) => i.label)).toEqual(["Overview", "Skills", "Opportunities", "Paths", "Compare a job", "Market", "Methodology", "Account"]);
+    expect(NAV_ITEMS.filter((i) => i.sidebar).map((i) => i.label)).toEqual(["Overview", "Skills", "Opportunities", "Paths", "Compare a job", "AI chat", "Market", "Methodology", "Account"]);
     expect(NAV_ITEMS.filter((i) => i.mobile === "bar").map((i) => i.shortLabel ?? i.label)).toEqual(["Overview", "Roles", "Plan", "Paths"]);
   });
 });

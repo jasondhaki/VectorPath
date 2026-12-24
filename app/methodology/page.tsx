@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PublicShell } from "@/components/layout/public-shell";
 import { formatDate } from "@/components/shared/format";
+import { NotConnected } from "@/components/shared/not-connected";
 import { PageHeader } from "@/components/shared/page-header";
 import { MACRO, ROLE_TITLES } from "@/lib/services/demo";
 
@@ -37,11 +38,18 @@ export default function Page() {
           </section>
           <section>
             <h2>Questions and advice</h2>
-            <p>The answers on each role page come from running the same formula again with one thing changed, such as a gap closed or a longer study week. They are arithmetic, not a chatbot.</p>
+            <p>The answers on each role page come from running the same formula again with one thing changed, such as a gap closed or a longer study week. They are arithmetic, not a chatbot. The AI chat page offers the same questions. Its AI model is not switched on, so typed questions get no answer.</p>
           </section>
           <section>
             <h2>Career paths</h2>
             <p>Routes link jobs that O*NET lists as related, with up to three moves and two years of study. Cheaper routes, in weeks of study plus a small cost per move, come first. They are modelled from skills, not from where people really moved.</p>
+          </section>
+          <section>
+            <h2>Accuracy benchmark</h2>
+            <p className="mb-4">How well the ranking and the CV reading work, measured on test CVs and set against a plain keyword search.</p>
+            <NotConnected status="Not evaluated yet" rows={[["Role ranking", "Whether relevant roles come near the top"], ["Skills found in CVs", "How many are right, and how many are missed"], ["Compared with keyword search", "The same test CVs, ranked by matching words"]]}>
+              This needs test CVs labelled by someone who did not build the scoring. Results will appear here, good or bad.
+            </NotConnected>
           </section>
           <section>
             <h2>Known limits</h2>

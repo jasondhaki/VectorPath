@@ -1,6 +1,6 @@
 # VectorPath
 
-AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It runs without a database, keys or an account. With two free services connected it also offers optional accounts and remote job ads. The language-model advisor, outlook and benchmark are not built.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
+AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It runs without a database, keys or an account. With two free services connected it also offers optional accounts and remote job ads. AI chat, job counts and salaries, future outlook and the accuracy benchmark have screens, but nothing is connected behind them yet.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
 
 ## Requirements
 

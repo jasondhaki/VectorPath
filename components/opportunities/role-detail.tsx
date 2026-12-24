@@ -10,8 +10,10 @@ import { formatDate, formatHours, formatWeeks, plural, zoneText } from "@/compon
 import { UnavailableState } from "@/components/shared/no-data-state";
 import { stateActionClass, stateSecondaryActionClass } from "@/components/shared/state-panel";
 import { useWorkspace } from "@/components/workspace/workspace";
-import { IN_COUNTRY, NO_FORECAST, NO_JOBS } from "@/lib/config/regions";
+import { IN_COUNTRY, NO_FORECAST } from "@/lib/config/regions";
 import type { RoleMatch } from "@/lib/domain/match/engine";
+import { JobFigures } from "@/components/market/job-figures";
+import { OutlookPanel } from "@/components/outlook/outlook-panel";
 import { RemoteJobs } from "@/components/market/remote-jobs";
 import { RoleAdvice } from "./role-advice";
 import { GreenMark } from "./role-row";
@@ -113,14 +115,23 @@ export function RoleDetail({ soc }: { soc: string }) {
           {demand.forecastApplied && forecast?.growthPercent != null
             ? <p><span className="font-medium text-projected">Projection:</span> the World Bank expects the whole economy to grow {forecast.growthPercent.toFixed(1)}% in {forecast.year}.</p>
             : <p>{NO_FORECAST[profile.country] ?? "No growth forecast is available."}</p>}
-          <p>{NO_JOBS[profile.country]}</p>
           <p className="text-sm text-muted-foreground">Data support: {demand.support}. World Bank data recorded {formatDate(ctx.macro.recordedOn)}. <Link href={`/market/${profile.country}`} className={linkClass}>See the country’s sectors</Link></p>
         </div>
+      </section>
+
+      <section aria-labelledby="figures">
+        <h2 id="figures" className="mb-4 text-xl font-semibold">Job counts and salaries</h2>
+        <JobFigures country={profile.country} />
       </section>
 
       <section aria-labelledby="ads">
         <h2 id="ads" className="mb-3 text-xl font-semibold">Remote job ads</h2>
         <RemoteJobs country={profile.country} role={{ soc, title: role.title }} />
+      </section>
+
+      <section aria-labelledby="outlook">
+        <h2 id="outlook" className="mb-4 text-xl font-semibold">Future outlook</h2>
+        <OutlookPanel />
       </section>
 
       <section aria-labelledby="work">

@@ -12,8 +12,8 @@ import type { RoleMatch } from "@/lib/domain/match/engine";
 const FEW = 8;
 const points = (n: number) => Math.round(n);
 
-/** Guided questions, each answered by recalculating the score. */
-export function RoleAdvice({ match }: { match: RoleMatch }) {
+/** Guided questions, each answered by recalculating the score. The chat page offers the same ones. */
+export function useRoleAnswers(match: RoleMatch): [string, ReactNode][] {
   const { ctx, set, ranking, profile } = useWorkspace();
   const advice = useMemo(() => adviseRole(ctx, match), [ctx, match]);
   const name = (id: string) => ctx.ref.skills.get(id)?.name ?? id;
@@ -21,7 +21,7 @@ export function RoleAdvice({ match }: { match: RoleMatch }) {
   const best = set.matches.get(ranking.ranked[0]?.candidate.result.soc ?? "");
   const guessed = ctx.skills.filter((s) => s.source === "role").length;
   const own = ctx.skills.length - guessed;
-  const rows: [string, ReactNode][] = [
+  return [
     ["What should I learn first?", advice.steps.length === 0 ? <p key="a">Closing any single gap would not move this score. The full plan covers them together.</p> : (
       <div key="a">
         <p>These single gaps would raise the score most. Each line closes one gap and leaves the rest as they are.</p>
@@ -39,6 +39,11 @@ export function RoleAdvice({ match }: { match: RoleMatch }) {
       : <p key="c"><Link href={`/p/${profile.id}/roles/${best.role.soc}`} className={linkClass}>{best.role.title}</Link> scores {points(best.result.opportunity)}, against {now} here. A higher score means a closer match, not a better job.</p>],
     ["How sure is this score?", <p key="d">It rests on {plural(own, "skill")} you confirmed and {guessed} guessed from past jobs. {guessed > own ? <>Guesses can be generous. <Link href={`/p/${profile.id}/skills`} className={linkClass}>Check them</Link> to make the score more reliable.</> : own < FEW ? <>That is little to go on. <Link href={`/p/${profile.id}/skills`} className={linkClass}>Add more skills</Link> to make the score more reliable.</> : "Most of it comes from what you entered."}</p>],
   ];
+}
+
+export function RoleAdvice({ match }: { match: RoleMatch }) {
+  const { profile } = useWorkspace();
+  const rows = useRoleAnswers(match);
   return (
     <section aria-labelledby="advice">
       <h2 id="advice" className="text-xl font-semibold">Questions about this role</h2>
@@ -51,6 +56,7 @@ export function RoleAdvice({ match }: { match: RoleMatch }) {
           </details>
         ))}
       </div>
+      <p className="mt-4"><Link href={`/p/${profile.id}/advisor`} className={linkClass}>Open AI chat</Link></p>
     </section>
   );
 }

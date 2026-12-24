@@ -167,3 +167,28 @@ test("role advice answers from the score, and job ads link to their source", asy
   await page.getByRole("button", { name: "Look for current remote ads" }).click();
   await expect(page.getByText(/None of the 10 current remote ads/)).toBeVisible();
 });
+
+test("features without a source are shown, say so, and invent nothing", async ({ page, blockedRequests }) => {
+  await page.goto(`${PERSONA}/advisor`);
+  const log = page.getByRole("log");
+  const requests: string[] = [];
+  page.on("request", (r) => { if (r.method() !== "GET") requests.push(r.url()); });
+  await page.getByLabel("Your question").fill("Will I be hired?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(log.getByText("Will I be hired?")).toBeVisible();
+  await expect(log.getByText(/AI chat is not switched on, so this question was not sent anywhere/)).toBeVisible();
+  await page.getByRole("button", { name: "How sure is this score?" }).click();
+  await expect(log.getByText(/^Worked out from the score for .*, not by AI$/)).toBeVisible();
+  await expect(log.getByText(/It rests on/)).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  expect(requests).toEqual([]);
+  expect(blockedRequests).toEqual([]);
+
+  await page.goto(`${PERSONA}/roles/51-8021.00`);
+  await expect(page.getByRole("heading", { name: "Future outlook" })).toBeVisible();
+  await expect(page.getByText("Not available yet", { exact: true })).toHaveCount(3);
+  await page.goto("/market/GB");
+  await expect(page.getByText("Not connected", { exact: true })).toHaveCount(3);
+  await page.goto("/methodology");
+  await expect(page.getByText("Not evaluated yet", { exact: true })).toHaveCount(3);
+});
