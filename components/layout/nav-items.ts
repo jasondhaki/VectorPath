@@ -22,14 +22,14 @@ export interface NavItem {
 // ui-context §4: sidebar order; bottom bar holds Overview, Roles, Plan, Paths; the rest go in the menu.
 // Flip `built` only when the page exists — never link to a placeholder (CLAUDE.md §3.11).
 export const NAV_ITEMS: readonly NavItem[] = [
-  { key: "overview", label: "Overview", icon: Compass, path: "/p/[profileId]", built: false, sidebar: true, mobile: "bar" },
-  { key: "skills", label: "Skills", icon: ListChecks, path: "/p/[profileId]/skills", built: false, sidebar: true, mobile: "menu" },
-  { key: "roles", label: "Opportunities", shortLabel: "Roles", icon: Signpost, path: "/p/[profileId]/roles", built: false, sidebar: true, mobile: "bar" },
-  { key: "plan", label: "Plan", icon: CalendarRange, path: null, built: false, sidebar: false, mobile: "bar" },
-  { key: "paths", label: "Paths", icon: Route, path: "/p/[profileId]/paths", built: false, feature: "paths", sidebar: true, mobile: "bar" },
-  { key: "compare", label: "Compare a job", icon: FileSearch, path: "/p/[profileId]/compare", built: false, feature: "jobCompare", sidebar: true, mobile: "menu" },
-  { key: "market", label: "Market", icon: ChartColumn, path: "/market/[country]", built: false, feature: "marketPulse", sidebar: true, mobile: "menu" },
-  { key: "methodology", label: "Methodology", icon: BookOpen, path: "/methodology", built: false, sidebar: true, mobile: "menu" },
+  { key: "overview", label: "Overview", icon: Compass, path: "/p/[profileId]", built: true, sidebar: true, mobile: "bar" },
+  { key: "skills", label: "Skills", icon: ListChecks, path: "/p/[profileId]/skills", built: true, sidebar: true, mobile: "menu" },
+  { key: "roles", label: "Opportunities", shortLabel: "Roles", icon: Signpost, path: "/p/[profileId]/roles", built: true, sidebar: true, mobile: "bar" },
+  { key: "plan", label: "Plan", icon: CalendarRange, path: "/p/[profileId]/plan", built: true, sidebar: false, mobile: "bar" },
+  { key: "paths", label: "Paths", icon: Route, path: "/p/[profileId]/paths", built: true, feature: "paths", sidebar: true, mobile: "bar" },
+  { key: "compare", label: "Compare a job", icon: FileSearch, path: "/p/[profileId]/compare", built: true, feature: "jobCompare", sidebar: true, mobile: "menu" },
+  { key: "market", label: "Market", icon: ChartColumn, path: "/market/[country]", built: true, feature: "marketPulse", sidebar: true, mobile: "menu" },
+  { key: "methodology", label: "Methodology", icon: BookOpen, path: "/methodology", built: true, sidebar: true, mobile: "menu" },
 ];
 
 export interface ShellContext {

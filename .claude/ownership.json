@@ -209,6 +209,43 @@
       ],
       "expires": "2026-10-22T00:00:00.000Z",
       "note": "U03 builds the isolated DB harness; QA paused on these paths until expiry or QA acceptance."
+    },
+    {
+      "role": "lead",
+      "bug": "W02-demo-slice",
+      "paths": [
+        "app/**",
+        "components/**",
+        "public/**",
+        "lib/domain/match/**",
+        "lib/services/demo.ts",
+        "tests/unit/services/**",
+        "scripts/link-starters.ts",
+        "lib/domain/paths/**",
+        "lib/integrations/worldbank/**",
+        "lib/integrations/onet/software.ts",
+        "data/config/**",
+        "data/personas/**",
+        "data/reference/**",
+        "data/fixtures/worldbank/**",
+        "scripts/seed-reference.ts",
+        "scripts/seed-macro.ts",
+        "tests/unit/components/**",
+        "tests/unit/domain/match/**",
+        "tests/unit/domain/paths/**",
+        "tests/unit/integrations/worldbank/**",
+        "tests/e2e/**",
+        "playwright.config.ts",
+        "README.md",
+        "CHANGELOG.md",
+        "progress-tracker_astra.md",
+        "project-file-tree.md",
+        "architecture_astra.md",
+        "ui-context_astra.md",
+        "docs/verification/**"
+      ],
+      "expires": "2026-12-24T10:48:44Z",
+      "note": "Owner directive 2026-12-24: take the product as far as possible, improve UI/UX, push and deploy. Single-agent slice; original owners paused on these paths until expiry."
     }
   ]
 }

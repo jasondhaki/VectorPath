@@ -1,6 +1,6 @@
 # VectorPath
 
-AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: U01 scaffold plus the W01 foundations (U02 shell, U03 database, U14 scoring domain, U18 redaction and evidence domain). No user-facing product features are built yet.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
+AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It needs no database, keys or account. Database sessions, CV file upload, live job ads and the benchmark are not built.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
 
 ## Requirements
 
@@ -14,6 +14,10 @@ npm install                  # runs postinstall: prisma generate (creates ignore
 cp .env.example .env.local   # fill in values yourself; never commit .env.local
 npx playwright install chromium
 ```
+
+## Deployment
+
+Live demo: <https://vectorpath-three.vercel.app>. It deploys to Vercel as a Next.js project (`vercel.json`, region `sin1`). Set one variable, `NEXT_PUBLIC_APP_URL`, to the exact public origin before building. No database or secret is needed. To roll back, promote the previous deployment.
 
 ## Local database (U03)
 
@@ -49,7 +53,7 @@ Prisma cannot model the HNSW indexes on the `Unsupported("vector(768)")` columns
 
 | Command | State |
 |---|---|
-| `npm run dev` | Works — minimal page and `/api/health` (U01) |
+| `npm run dev` | Works — the full demo and `/api/health` |
 | `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build` | Work |
 | `npm run test:integration`, `npm test` | Work when `TEST_DATABASE_URL` is set (see Local database); otherwise fail with `BLOCKED:` |
 | `npm run test:e2e` | Works — isolated port 3100 and `.next-e2e` output, third-party network blocked on server and browser |
@@ -57,7 +61,10 @@ Prisma cannot model the HNSW indexes on the `Unsupported("vector(768)")` columns
 | `npm run agents:audit` | Works — ownership audit of the working tree (`-- --role <r> --declared <file>`) |
 | `npm run db:up`, `db:deploy`, `db:size`, `db:generate` | Work against the local Docker database |
 | `npm run db:migrate` | Interactive-only while HNSW drift exists (see Migration rule) |
-| `db:studio`, `seed:*`, `eval*`, `purge:stale`, `check:links` | Not verified or **fail on purpose** — "not implemented yet", with the owning unit |
+| `npm run seed:macro` | Re-records World Bank data into `data/fixtures/worldbank/` and `data/reference/macro.json` (network) |
+| `npm run seed:reference` | Rebuilds `public/reference/` from an O*NET 31.0 release in `data/raw/` (offline; see `scripts/seed-onet.ts` for the download) |
+| `npm run seed:onet` | Imports O*NET into the local database (U06, not QA verified) |
+| `db:studio`, other `seed:*`, `eval*`, `purge:stale`, `check:links` | Not verified or **fail on purpose** — "not implemented yet", with the owning unit |
 
 ## Project documents
 

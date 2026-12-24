@@ -1,11 +1,11 @@
-import { test, expect, expectNoHorizontalOverflow, must, runAxe, MISSING_PATH } from "./fixtures";
+import { test, expect, expectNoHorizontalOverflow, must, ready, runAxe, MISSING_PATH, PERSONA } from "./fixtures";
 
 // U02 shell checks run at every viewport project (375 / 1024 / 1440).
 
 test("landing: one h1, no horizontal overflow, no third-party requests", async ({ page, blockedRequests }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("VectorPath");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your next job may be in a different line of work");
   await expect(page.locator("main")).toHaveCount(1);
   await expectNoHorizontalOverflow(page);
   expect(blockedRequests).toEqual([]);
@@ -113,10 +113,11 @@ test("reduced motion stops the shipped animate-spin rule", async ({ browser, bas
   expect(parseFloat(reduced.duration)).toBeLessThanOrEqual(0.001);
 });
 
-for (const path of ["/", MISSING_PATH]) {
+for (const path of ["/", MISSING_PATH, "/new", "/methodology", "/privacy", "/market/US", ...["", "/skills", "/roles", "/roles/51-8021.00", "/roles/51-8021.00/plan", "/plan", "/paths", "/compare"].map((p) => `${PERSONA}${p}`)]) {
   test(`axe WCAG A/AA (incl. color-contrast) has no violations on ${path}`, async ({ page }) => {
     await page.goto(path);
-    await page.evaluate(() => document.fonts.ready);
+    await ready(page);
+    await expectNoHorizontalOverflow(page);
     expect(await runAxe(page)).toEqual([]);
   });
 }

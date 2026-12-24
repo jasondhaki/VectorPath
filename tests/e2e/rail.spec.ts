@@ -1,9 +1,9 @@
-import { test, expect, must } from "./fixtures";
+import { test, expect, must, PERSONA } from "./fixtures";
 
 // 1024 px only (project w1024): 64 px icon rail with visual hover tooltips.
 
 test("rail is 64 px, bottom bar and Menu are hidden", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   const aside = page.locator("aside");
   await expect(aside).toBeVisible();
   expect(Math.round(must(await aside.boundingBox(), "aside box").width)).toBe(64);
@@ -11,7 +11,7 @@ test("rail is 64 px, bottom bar and Menu are hidden", async ({ page }) => {
 });
 
 test("rail tooltip is visible on hover and not clipped or covered", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   const items = page.locator("aside nav li");
   const count = await items.count();
   expect(count).toBeGreaterThan(0);

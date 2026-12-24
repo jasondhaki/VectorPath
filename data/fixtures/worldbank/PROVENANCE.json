@@ -1,0 +1,17 @@
+{
+  "provider": "World Bank",
+  "datasets": [
+    "WDI (source 2)",
+    "GEP (source 27)"
+  ],
+  "license": "CC BY 4.0",
+  "recordedOn": "2026-12-24",
+  "modifications": "None: raw API responses.",
+  "urls": {
+    "agriculture": "https://api.worldbank.org/v2/country/BGD;IND;GBR;USA/indicator/NV.AGR.TOTL.KD.ZG?format=json&date=2020:2026&per_page=200",
+    "industry": "https://api.worldbank.org/v2/country/BGD;IND;GBR;USA/indicator/NV.IND.TOTL.KD.ZG?format=json&date=2020:2026&per_page=200",
+    "manufacturing": "https://api.worldbank.org/v2/country/BGD;IND;GBR;USA/indicator/NV.IND.MANF.KD.ZG?format=json&date=2020:2026&per_page=200",
+    "services": "https://api.worldbank.org/v2/country/BGD;IND;GBR;USA/indicator/NV.SRV.TOTL.KD.ZG?format=json&date=2020:2026&per_page=200",
+    "gep": "https://api.worldbank.org/v2/sources/27/country/BGD;IND;GBR;USA/series/NYGDPMKTPKDZ/data?format=json&per_page=500"
+  }
+}

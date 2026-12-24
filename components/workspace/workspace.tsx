@@ -1,0 +1,99 @@
+"use client";
+
+import Link from "next/link";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { AppShell } from "@/components/layout/app-shell";
+import { EmptyState } from "@/components/shared/empty-state";
+import { ErrorState } from "@/components/shared/error-state";
+import { LoadingState, stateActionClass, stateSecondaryActionClass } from "@/components/shared/state-panel";
+import { ProfileControls } from "@/components/workspace/profile-controls";
+import { rememberProfile, saveProfile, useBrowserProfile } from "@/components/workspace/profile-store";
+import { useReference } from "@/components/workspace/use-reference";
+import { createContext as createMatchContext, matchAll, rankFor, type MacroFile, type MatchContext, type MatchSet, type Profile } from "@/lib/domain/match/engine";
+import type { RankOutput } from "@/lib/domain/scoring/rank";
+
+interface Workspace {
+  profile: Profile;
+  ctx: MatchContext;
+  set: MatchSet;
+  ranking: RankOutput;
+  /** Demo changes stay in this tab; the visitor's own profile is saved in this browser. */
+  readOnly: boolean;
+  update: (patch: Partial<Profile>) => void;
+}
+const WorkspaceContext = createContext<Workspace | null>(null);
+export function useWorkspace(): Workspace {
+  const w = useContext(WorkspaceContext);
+  if (!w) throw new Error("useWorkspace needs WorkspaceProvider");
+  return w;
+}
+
+interface Props { profileId: string; demo: Profile | null; macro: MacroFile; children: ReactNode }
+
+export function WorkspaceProvider({ profileId, demo, macro, children }: Props) {
+  const own = useBrowserProfile();
+  const [preview, setPreview] = useState<Partial<Profile>>({});
+  const [saveFailed, setSaveFailed] = useState(false);
+  const reference = useReference();
+  useEffect(() => rememberProfile(profileId), [profileId]);
+  const profile = useMemo(() => (demo ? { ...demo, ...preview } : (own ?? null)), [demo, preview, own]);
+  const ref = reference.status === "ready" ? reference.ref : null;
+
+  const ctx = useMemo(() => (ref && profile ? createMatchContext(ref, macro, profile) : null), [ref, macro, profile]);
+  const set = useMemo(() => (ctx ? matchAll(ctx) : null), [ctx]);
+  const ranking = useMemo(() => (ctx && set ? rankFor(ctx, set) : null), [ctx, set]);
+
+  const update = (patch: Partial<Profile>) => {
+    if (demo) setPreview((p) => ({ ...p, ...patch }));
+    else if (profile) setSaveFailed(!saveProfile({ ...profile, ...patch }));
+  };
+
+  let body: ReactNode;
+  if (!demo && own === null) {
+    body = (
+      <EmptyState
+        headingLevel={1}
+        title="No profile in this browser yet"
+        reason="Enter your skills to see where they fit. Your profile is stored only in this browser, so it does not follow you to another device."
+        action={
+          <>
+            <Link href="/new" className={stateActionClass}>Enter your skills</Link>
+            <Link href="/#demo-profiles" className={stateSecondaryActionClass}>Try a demo profile</Link>
+          </>
+        }
+      />
+    );
+  } else if (reference.status === "error") {
+    body = (
+      <ErrorState
+        headingLevel={1}
+        title="Occupation data did not load"
+        reason="The reference file could not be downloaded. Check your connection, then try again."
+        action={<button type="button" onClick={reference.retry} className={stateActionClass}>Try again</button>}
+      />
+    );
+  } else if (!ctx || !set || !ranking || !profile) {
+    body = <LoadingState headingLevel={1} title="Comparing roles" reason="Loading occupation data and scoring it against this profile." />;
+  } else {
+    body = <WorkspaceContext value={{ profile, ctx, set, ranking, readOnly: demo !== null, update }}>{children}</WorkspaceContext>;
+  }
+
+  return (
+    <AppShell
+      profile={profile ? { id: profileId, label: profile.name, country: profile.country, coverage: "Job ads unavailable" } : null}
+      controls={profile && <ProfileControls profile={profile} update={update} />}
+      notice={
+        demo ? (
+          <p>
+            Fictional demo profile. Changes here are a preview and are not saved.{" "}
+            <Link href="/new" className="font-medium text-foreground underline underline-offset-4">Use your own skills</Link>
+          </p>
+        ) : saveFailed ? (
+          <p role="alert">This browser refused to save your last change. It may be in private mode or out of storage.</p>
+        ) : null
+      }
+    >
+      {body}
+    </AppShell>
+  );
+}

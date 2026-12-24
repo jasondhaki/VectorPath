@@ -1,0 +1,20 @@
+{
+  "version": "sector-map-v1",
+  "note": "Coarse mapping from SOC groups to World Bank WDI value-added sectors. Longest matching prefix wins; anything unlisted is services. A documented assumption, not an official crosswalk.",
+  "default": "services",
+  "prefixes": {
+    "11-3051": "manufacturing",
+    "11-9013": "agriculture",
+    "11-9021": "industry",
+    "11-9041": "industry",
+    "17": "industry",
+    "19-101": "agriculture",
+    "19-401": "agriculture",
+    "45": "agriculture",
+    "47": "industry",
+    "49": "industry",
+    "49-3": "services",
+    "51": "manufacturing",
+    "51-8": "industry"
+  }
+}

@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SITE_NAME } from "@/lib/config/site";
+import { usePathname } from "next/navigation";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { cn } from "@/lib/utils";
+import { Brand } from "./brand";
 import { MobileMenu } from "./mobile-menu";
 import { NAV_ITEMS, resolveHref, visibleItems, type NavItem, type ShellContext } from "./nav-items";
 
@@ -16,10 +20,14 @@ export interface ShellProfile {
 interface AppShellProps {
   children?: ReactNode;
   profile?: (ShellProfile & { id: string }) | null;
+  /** Country and study-hours controls for the active profile. */
+  controls?: ReactNode;
+  /** One-line status under the topbar (demo notice, save failure). */
+  notice?: ReactNode;
 }
 
 // ui-context §4: <768 bottom bar + menu; 768–1279 collapsed icon rail; ≥1280 full 240 px sidebar; 56 px topbar.
-export function AppShell({ children, profile = null }: AppShellProps) {
+export function AppShell({ children, profile = null, controls, notice }: AppShellProps) {
   const ctx: ShellContext = { profileId: profile?.id ?? null, country: profile?.country ?? null };
   const items = visibleItems(NAV_ITEMS);
   const barItems = items.filter((i) => i.mobile === "bar");
@@ -35,7 +43,7 @@ export function AppShell({ children, profile = null }: AppShellProps) {
         Skip to content
       </a>
 
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-border bg-card md:flex">
+      <aside className="sticky top-0 z-30 hidden h-screen flex-col border-r border-border bg-card md:flex">
         <div className="flex h-14 items-center border-b border-border px-3 xl:px-4">
           <Brand compact />
         </div>
@@ -51,17 +59,18 @@ export function AppShell({ children, profile = null }: AppShellProps) {
         </nav>
         {hasUnavailable && (
           <p className="hidden border-t border-border p-4 text-xs font-medium text-muted-foreground xl:block">
-            Dimmed items are not available yet.
+            {profile ? "Dimmed items are not available yet." : "Dimmed items need a profile."}
           </p>
         )}
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background px-4 md:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-border bg-background px-4 md:px-6">
           <div className="md:hidden">
-            <Brand />
+            <Brand iconOnly={Boolean(controls)} />
           </div>
-          <ProfileStatus profile={profile} />
+          <ProfileStatus profile={profile} hasControls={Boolean(controls)} />
+          {controls && <div className="ml-auto">{controls}</div>}
           <MobileMenu>
             <nav aria-label="More">
               <ul className="flex flex-col gap-1">
@@ -72,13 +81,15 @@ export function AppShell({ children, profile = null }: AppShellProps) {
                 ))}
               </ul>
             </nav>
-            {hasUnavailable && <p className="mt-3 text-xs font-medium text-muted-foreground">Dimmed items are not available yet.</p>}
+            {hasUnavailable && <p className="mt-3 text-xs font-medium text-muted-foreground">{profile ? "Dimmed items are not available yet." : "Dimmed items need a profile."}</p>}
           </MobileMenu>
         </header>
 
-        <main id="main" tabIndex={-1} className="flex-1 px-4 pb-24 pt-6 md:px-8 md:pb-10">
+        {notice && <div className="border-b border-border bg-card px-4 py-2 text-sm text-foreground-secondary md:px-8">{notice}</div>}
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 pt-8 md:px-8">
           {children}
         </main>
+        <SiteFooter className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 md:px-8 md:pb-8" />
       </div>
 
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card md:hidden">
@@ -95,24 +106,15 @@ export function AppShell({ children, profile = null }: AppShellProps) {
   );
 }
 
-function Brand({ compact = false }: { compact?: boolean }) {
-  return (
-    <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md font-heading text-lg font-semibold tracking-tight">
-      <span aria-hidden className="size-3 shrink-0 rounded-full bg-primary" />
-      <span className={cn(compact && "sr-only xl:not-sr-only")}>{SITE_NAME}</span>
-    </Link>
-  );
-}
-
-function ProfileStatus({ profile }: { profile: ShellProfile | null }) {
+function ProfileStatus({ profile, hasControls }: { profile: ShellProfile | null; hasControls: boolean }) {
   if (!profile) return <p className="truncate text-sm text-muted-foreground">No active profile</p>;
   return (
-    <dl className="flex min-w-0 items-center gap-x-4 text-sm">
+    <dl className={cn("flex min-w-0 items-center gap-x-4 text-sm", hasControls && "max-md:hidden")}>
       <div className="flex min-w-0 gap-1">
         <dt className="sr-only">Profile</dt>
         <dd className="truncate font-medium">{profile.label}</dd>
       </div>
-      <div className="flex gap-1">
+      <div className={cn("flex gap-1", hasControls && "sr-only")}>
         <dt className="text-muted-foreground">Country</dt>
         <dd className="font-medium">{profile.country}</dd>
       </div>
@@ -132,6 +134,9 @@ const VARIANT = {
 
 function NavEntry({ item, href, variant }: { item: NavItem; href: string | null; variant: keyof typeof VARIANT }) {
   const Icon = item.icon;
+  const pathname = usePathname();
+  // Overview is a prefix of every profile page, so it matches exactly; the others also match their sub-pages.
+  const current = href !== null && pathname !== null && (pathname === href || (item.key !== "overview" && pathname.startsWith(`${href}/`)));
   const label = variant === "bar" ? (item.shortLabel ?? item.label) : item.label;
   const base = cn("group relative flex w-full items-center rounded-md font-heading font-medium", variant !== "bar" && "text-sm", VARIANT[variant]);
   const text = <span className={cn(variant === "sidebar" && "sr-only xl:not-sr-only")}>{label}</span>;
@@ -147,8 +152,12 @@ function NavEntry({ item, href, variant }: { item: NavItem; href: string | null;
 
   if (href) {
     return (
-      <Link href={href} className={cn(base, "text-foreground-secondary hover:bg-raised hover:text-foreground")}>
-        <Icon aria-hidden className="size-5 shrink-0" />
+      <Link
+        href={href}
+        aria-current={current ? "page" : undefined}
+        className={cn(base, current ? "bg-selection text-foreground" : "text-foreground-secondary hover:bg-raised hover:text-foreground")}
+      >
+        <Icon aria-hidden className={cn("size-5 shrink-0", current && "text-primary")} />
         {text}
         {railTip}
       </Link>

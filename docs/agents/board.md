@@ -5,7 +5,12 @@ Last updated: 2026-10-21 by lead.
 ## Wave
 
 - Wave: W01.
-- Stage: W01 COMPLETE 2026-10-21. QA PASS for U02, U03, U14, U18 (docs/agents/qa/W01.md); recorded by scribe. Final gates: typecheck 0, lint 0, npm test 0 (473 unit + 53 integration), test:e2e 38/38, check:docs 0, agents:audit 0. Bugs: 001/002/003 CLOSED; BUG-W01-004 (Medium, BD hall/rural-IN address forms) OPEN with vp-domain — blocks U19b only. W02 awaiting owner go-ahead.
+- W02 (dispatched 2026-10-21, owner go-ahead): Stage 2 build. Baseline revision `2b1b4a6` (W01, pushed to origin/main).
+  - vp-backend: U04 guest sessions/access → then U05 cache + atomic provider budgets (deps U03 ✓). Schema lock: backend.
+  - vp-data: U06 O*NET importer (deps U03 ✓; U00 O*NET license/dictionary check done by data from official sources first — stop if unclear). Raw downloads in git-ignored data/raw/. Local dev DB only. Schema changes via REQUEST to backend.
+  - vp-domain: BUG-W01-004 first → then U16 gap/workload/plan domain (deps U14 ✓; produces the locked WorkloadBreakdown v1).
+  - Owner authorized commit + push after full verification (2026-10-21).
+- W01: COMPLETE 2026-10-21. QA PASS for U02, U03, U14, U18 (docs/agents/qa/W01.md); recorded by scribe. Final gates: typecheck 0, lint 0, npm test 0 (473 unit + 53 integration), test:e2e 38/38, check:docs 0, agents:audit 0. Bugs: 001/002/003 CLOSED; BUG-W01-004 (Medium, BD hall/rural-IN address forms) OPEN with vp-domain — blocks U19b only. W02 awaiting owner go-ahead.
 - Baseline revision: none (no commits — project owner has not authorised commits).
 - Candidate revision: working tree (uncommitted).
 - Freeze: contracts locked v1 (below); changes only via REQUEST → lead.
@@ -37,6 +42,11 @@ Last updated: 2026-10-21 by lead.
 - Open for owner: F3 dedup rule (recommend keep highest required level); `.env.local` local DB lines.
 - Known: the create-only migration script is interactive-only once HNSW drift exists; the manual diff → strip protected drops → deploy route is in backend-U03.md; README update via scribe.
 - QA dispatched (vp-qa) → docs/agents/qa/W01.md.
+
+## Demo slice — 2026-12-24 (lead, single session)
+
+- Branch `w02-demo-slice`. Owner request: improve the UI, push and deploy. Scope and limits: tracker §1. Grant `W02-demo-slice` in `.claude/ownership.json`.
+- W02 work in the tree before this session (U04, U05, U06, U16, BUG-W01-004) is committed separately and unchanged.
 
 ## Locks and grants
 

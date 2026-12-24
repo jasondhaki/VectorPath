@@ -119,6 +119,7 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
   - GEP (source 27) has one indicator: **NYGDPMKTPKDZ**, "GDP growth, constant (average 2010-19 prices and exchange rates)". BGD, IND and USA have values for 2024–2028 (e.g. IND 2026 6.6, 2027 7.2, 2028 7.0). **GBR returns no GEP data.** The API metadata does not say which years are forecasts. The vintage is the source update date (2026-06-11, the June 2026 GEP edition).
   - License: both catalog entries say "License: Creative Commons Attribution 4.0". The GEP catalog was last updated 2026-10-02.
 - Status: **verified**, with partial data. USA sector growth and GBR GEP are **unavailable**.
+- **Update 2026-12-24:** WDI last updated **2026-12-16**. It now has USA sector growth through **2024**; 2025 is still `null`. GEP is unchanged (2026-06-11) and still has no GBR data. Recorded responses are in `data/fixtures/worldbank/`.
 - Owner: data (U11).
 - Next action: seed with stored vintage dates. USA sector signals and the GBR forecast stay absent and are labeled unavailable, never zero. Mark GEP years later than the latest WDI observation year as projections, and document that rule as an assumption. Store a CC BY 4.0 attribution for "World Bank, WDI / GEP".
 

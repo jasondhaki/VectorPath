@@ -18,6 +18,8 @@ export const test = base.extend<{ blockedRequests: string[] }>({
 });
 export { expect };
 
+/** A demo profile page: the full app shell only exists around an active profile. */
+export const PERSONA = "/p/technician-chattogram";
 export const MISSING_PATH = "/qa-route-that-does-not-exist";
 
 /** Narrow a nullable value or fail the test with a named reason. */
@@ -72,4 +74,10 @@ export async function runAxe(page: Page): Promise<AxeViolation[]> {
   const s = await runAxeFull(page);
   expect(s.passed.length, "axe evaluated no rules").toBeGreaterThan(0);
   return s.violations;
+}
+
+/** Waits for fonts and for the browser-side scoring to replace the loading state. */
+export async function ready(page: Page): Promise<void> {
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByRole("heading", { name: /^(Comparing roles|Loading jobs and skills)$/ })).toHaveCount(0);
 }

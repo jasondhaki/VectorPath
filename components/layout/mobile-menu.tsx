@@ -23,7 +23,7 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md border border-input px-3 text-sm font-medium hover:bg-raised md:hidden"
       >
         <Menu aria-hidden className="size-5" />
-        <span>Menu</span>
+        <span className="max-sm:sr-only">Menu</span>
       </button>
       <dialog
         ref={ref}

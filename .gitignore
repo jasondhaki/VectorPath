@@ -24,3 +24,6 @@ data/cache/
 
 # generated Prisma client (npm install / npm run db:generate recreates it)
 lib/db/generated/
+
+# Vercel project link (local)
+.vercel
