@@ -118,6 +118,38 @@ test("deleting the account keeps the browser copy", async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem("vectorpath.profile.v1"))).toContain("Local One");
 });
 
+test("deleted browser data never comes back from the account by itself", async ({ page }) => {
+  await local(page, "Local One");
+  const s = await serve(page);
+  await page.goto("/account");
+  await signIn(page);
+  await expect(page.getByRole("link", { name: "Open Local One" })).toBeVisible();
+  await page.goto("/privacy");
+  await page.getByRole("button", { name: "Delete my data" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete my data" }).click();
+  await page.goto("/account");
+  await expect(page.getByRole("button", { name: "Open it on this device" })).toBeVisible();
+  const stored = () => page.evaluate(() => localStorage.getItem("vectorpath.profile.v1"));
+  expect(await stored()).toBeNull();
+  await page.getByRole("button", { name: "Delete account" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete account" }).click();
+  await expect(page.getByText("were deleted.")).toBeVisible();
+  expect(s.saved).toBeNull();
+  expect(await stored()).toBeNull();
+});
+
+test("a failed sign-out is reported and keeps the profile", async ({ page }) => {
+  await local(page, "Local One");
+  await serve(page);
+  await page.goto("/account");
+  await signIn(page);
+  await page.route("**/api/account/session", (r) => r.fulfill({ status: 502, json: { error: { message: "The account service did not answer. Try again shortly." } } }));
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "did not answer" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Signed in" })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("vectorpath.profile.v1"))).toContain("Local One");
+});
+
 test("role advice answers from the score, and job ads link to their source", async ({ page }) => {
   const ad = (id: string, title: string) => ({ id, title, url: `https://jobicy.com/jobs/${id}`, company: "Example Co", openTo: "Anywhere", posted: "2026-12-20", pay: { min: 30000, max: 40000, currency: "GBP", period: "yearly" } });
   await page.route("**/api/jobs?*", (r) => r.fulfill({ json: { data: { status: "ready", ads: [ad("1", "Synthetic Tester"), ...Array.from({ length: 9 }, (_, i) => ad(`${i + 2}`, `Synthetic Role ${i}`))] } } }));

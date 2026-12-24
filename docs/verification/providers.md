@@ -212,7 +212,7 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
 
 ### Free courses
 
-- Microsoft Learn catalog API, OpenStax books API and individual MIT OpenCourseWare pages, checked 2026-12-24: every linked title exists and opens without payment. The Open University's OpenLearn blocks automated checks, so only its search page is linked.
+- Microsoft Learn catalog API, OpenStax books API and individual MIT OpenCourseWare pages, checked 2026-12-24: every linked title is listed as current and its page responds without payment or sign-in. The Open University's OpenLearn blocks automated checks, so only its search page is linked.
 
 ---
 

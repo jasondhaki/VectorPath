@@ -18,29 +18,30 @@ export function AccountPanel() {
   const [state, setState] = useState<AccountState | null>(null);
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const refresh = async () => {
+  const refresh = async (justSignedIn = false) => {
     setFailed(false);
     try {
-      setState(await fetchLinked());
+      setState(await fetchLinked(justSignedIn));
     } catch {
       setFailed(true);
     }
   };
   useEffect(() => {
     let live = true;
-    fetchLinked().then((s) => live && setState(s), () => live && setFailed(true));
+    fetchLinked(false).then((s) => live && setState(s), () => live && setFailed(true));
     return () => { live = false; };
   }, []);
   const status = <p role="status" className={notice ? "mb-4 font-medium" : "sr-only"}>{notice}</p>;
   if (failed) return <ErrorState title="Your account did not load" reason="The account service did not answer. Your profile in this browser still works." action={<button type="button" onClick={() => void refresh()} className={stateActionClass}>Try again</button>} />;
   if (!state) return <LoadingState title="Checking your account" reason="This takes a moment." />;
   if (state.status === "unavailable") return <UnavailableState title="Accounts are not available here" reason="This copy of the site has no sign-in service set up. Your profile is kept in this browser instead." action={<Link href="/new" className={stateActionClass}>Enter your skills</Link>} />;
-  if (state.status === "signed-out") return <>{status}<SignInForm onDone={() => { setNotice(null); return refresh(); }} /></>;
+  if (state.status === "signed-out") return <>{status}<SignInForm onDone={() => { setNotice(null); return refresh(true); }} /></>;
   return <>{status}<SignedInPanel state={state} refresh={refresh} onLeft={(text) => { setNotice(text); setState({ status: "signed-out" }); }} /></>;
 }
 
-/** Reads the account and links this browser to it, unless both hold different profiles: then the person chooses. */
-async function fetchLinked(): Promise<AccountState> {
+/** Reads the account and links this browser to it, unless both hold different profiles: then the person chooses.
+ * The saved copy is only written here right after signing in, so a deleted browser copy never comes back by itself. */
+async function fetchLinked(justSignedIn: boolean): Promise<AccountState> {
   const state = await fetchAccount();
   if (state.status !== "signed-in" || readLink()) return state;
   const { saved } = state;
@@ -50,7 +51,9 @@ async function fetchLinked(): Promise<AccountState> {
     return fetchAccount();
   }
   if (!saved) setLink({ at: null, dirty: false });
-  else if (!local) adoptAccountData(saved, saved.updatedAt);
+  else if (!local) {
+    if (justSignedIn) adoptAccountData(saved, saved.updatedAt);
+  }
   else if (JSON.stringify(local) === JSON.stringify({ profile: saved.profile, completed: saved.completed })) setLink({ at: saved.updatedAt, dirty: false });
   return state;
 }
@@ -144,6 +147,11 @@ function SignedInPanel({ state, refresh, onLeft }: { state: SignedIn; refresh: (
           <Link href={`/p/${BROWSER_PROFILE_ID}`} className={linkClass}>Open {local.name}</Link>
           {saved && <span className="block text-sm text-muted-foreground">Last saved {formatDate(saved.updatedAt.slice(0, 10))}. Changes are saved as you make them.</span>}
         </p>
+      ) : saved ? (
+        <div className="mt-6">
+          <p className="mb-4 text-foreground-secondary">Your account holds a profile named {saved.profile.name}. It is not on this device.</p>
+          <button type="button" onClick={() => { adoptAccountData(saved, saved.updatedAt); }} className={stateActionClass}>Open it on this device</button>
+        </div>
       ) : (
         <p className="mt-6 text-foreground-secondary">No profile is saved yet. <Link href="/new" className={linkClass}>Enter your skills</Link></p>
       )}

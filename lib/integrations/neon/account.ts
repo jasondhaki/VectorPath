@@ -22,6 +22,11 @@ export type SignInResult = { ok: true } | { ok: false; code: string };
 const Rows = z.array(z.object({ data: z.unknown(), updated_at: z.string() })).max(1);
 const TIMEOUT_MS = 10_000;
 
+/** The library returns failures instead of throwing. Only 401 means "nobody is signed in"; an outage must never look like that. */
+function assertReached(error: { status?: number } | null | undefined): void {
+  if (error && error.status !== 401) throw new Error(`sign-in service returned ${error.status ?? "an error"}`);
+}
+
 export function neonAccounts(): AccountGateway | null {
   const { NEON_AUTH_BASE_URL: baseUrl, NEON_DATA_API_URL: dataUrl, NEON_AUTH_COOKIE_SECRET: secret } = getEnv();
   if (!baseUrl || !dataUrl || !secret) return null;
@@ -29,7 +34,8 @@ export function neonAccounts(): AccountGateway | null {
   const auth = createNeonAuth({ baseUrl, cookies: { secret }, logLevel: "error" });
 
   const call = async (path: string, init: { method: string; headers?: Record<string, string>; body?: string }): Promise<Response | null> => {
-    const { data } = await auth.token();
+    const { data, error } = await auth.token();
+    assertReached(error);
     if (!data?.token) return null;
     const res = await fetch(`${dataUrl}/${path}`, {
       ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -42,7 +48,8 @@ export function neonAccounts(): AccountGateway | null {
 
   return {
     async user() {
-      const { data } = await auth.getSession();
+      const { data, error } = await auth.getSession();
+      assertReached(error);
       return data?.user ? { email: data.user.email } : null;
     },
     async signIn(email, password) {
@@ -55,7 +62,8 @@ export function neonAccounts(): AccountGateway | null {
       return error ? { ok: false, code: String(error.code ?? "unknown") } : { ok: true };
     },
     async signOut() {
-      await auth.signOut();
+      const { error } = await auth.signOut();
+      assertReached(error);
     },
     async load() {
       const res = await call("saved_profile?select=data,updated_at", { method: "GET" });
