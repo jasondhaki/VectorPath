@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PublicShell } from "@/components/layout/public-shell";
 import { GrowthChart } from "@/components/market/growth-chart";
+import { RemoteJobs } from "@/components/market/remote-jobs";
 import { panelClass } from "@/components/shared/controls";
 import { formatDate } from "@/components/shared/format";
 import { PageHeader } from "@/components/shared/page-header";
@@ -69,8 +70,9 @@ export default async function Page({ params }: Props) {
         )}
       </section>
       <section aria-labelledby="jobs" className="mt-12">
-        <h2 id="jobs" className="mb-3 text-xl font-semibold">Job ads and pay</h2>
-        <p className="max-w-[68ch] text-foreground-secondary">{NO_JOBS[country]}</p>
+        <h2 id="jobs" className="mb-3 scroll-mt-8 text-xl font-semibold">Remote job ads</h2>
+        <RemoteJobs country={country} />
+        <p className="mt-6 max-w-[68ch] text-sm text-muted-foreground">{NO_JOBS[country]}</p>
       </section>
       <p className="mt-10 text-sm text-muted-foreground">World Bank, WDI updated {formatDate(MACRO.wdiVintage)} and GEP {formatDate(MACRO.gepVintage)}. Recorded {formatDate(MACRO.recordedOn)}.</p>
     </PublicShell>

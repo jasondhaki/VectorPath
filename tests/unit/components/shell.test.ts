@@ -18,8 +18,8 @@ describe("nav items", () => {
   });
 
   it("every destination resolves for an active profile, and only public ones without it", () => {
-    for (const i of NAV_ITEMS) expect(resolveHref(i, { profileId: "p1", country: "GB" })).toMatch(/^\/(p\/p1|market\/GB|methodology)/);
-    expect(NAV_ITEMS.filter((i) => resolveHref(i, { profileId: null, country: null })).map((i) => i.key)).toEqual(["methodology"]);
+    for (const i of NAV_ITEMS) expect(resolveHref(i, { profileId: "p1", country: "GB" })).toMatch(/^\/(p\/p1|market\/GB|methodology|account)/);
+    expect(NAV_ITEMS.filter((i) => resolveHref(i, { profileId: null, country: null })).map((i) => i.key)).toEqual(["methodology", "account"]);
   });
 
   it("built items substitute params and need the context they reference", () => {
@@ -32,12 +32,12 @@ describe("nav items", () => {
 
   it("hides feature-flagged items while their flag is off", () => {
     const off = Object.fromEntries(Object.keys(FEATURES).map((k) => [k, false])) as Record<keyof typeof FEATURES, boolean>;
-    expect(visibleItems(NAV_ITEMS, off).map((i) => i.key)).toEqual(["overview", "skills", "roles", "plan", "methodology"]);
+    expect(visibleItems(NAV_ITEMS, off).map((i) => i.key)).toEqual(["overview", "skills", "roles", "plan", "methodology", "account"]);
     expect(visibleItems(NAV_ITEMS, { ...off, paths: true }).map((i) => i.key)).toContain("paths");
   });
 
   it("sidebar keeps ui-context order and bottom bar holds Overview, Roles, Plan, Paths", () => {
-    expect(NAV_ITEMS.filter((i) => i.sidebar).map((i) => i.label)).toEqual(["Overview", "Skills", "Opportunities", "Paths", "Compare a job", "Market", "Methodology"]);
+    expect(NAV_ITEMS.filter((i) => i.sidebar).map((i) => i.label)).toEqual(["Overview", "Skills", "Opportunities", "Paths", "Compare a job", "Market", "Methodology", "Account"]);
     expect(NAV_ITEMS.filter((i) => i.mobile === "bar").map((i) => i.shortLabel ?? i.label)).toEqual(["Overview", "Roles", "Plan", "Paths"]);
   });
 });
@@ -66,11 +66,11 @@ describe("AppShell markup", () => {
 
   it("shows profile, country and coverage when a profile is supplied", () => {
     const withProfile = renderToStaticMarkup(
-      createElement(AppShell, { profile: { id: "p1", label: "Synthetic profile", country: "BD", coverage: "Job ads unavailable" } }),
+      createElement(AppShell, { profile: { id: "p1", label: "Synthetic profile", country: "BD", coverage: "Sector growth" } }),
     );
     expect(withProfile).toContain("Synthetic profile");
     expect(withProfile).toContain("BD");
-    expect(withProfile).toContain("Job ads unavailable");
+    expect(withProfile).toContain("Sector growth");
   });
 
   it("renders the mobile menu as a named modal dialog with a nav landmark", () => {

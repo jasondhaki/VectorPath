@@ -29,11 +29,15 @@ export default function Page() {
           </section>
           <section>
             <h2>Demand</h2>
-            <p>How the role’s sector has been growing in the chosen country, from World Bank figures, with a growth forecast where one exists. It covers four broad sectors, so it says little about one specific job. No job-ad source is connected, so there are no vacancy counts or salaries.</p>
+            <p>How the role’s sector has been growing in the chosen country, from World Bank figures, with a growth forecast where one exists. It covers four broad sectors, so it says little about one specific job. Vacancy counts and salaries are not part of it. The remote ads shown on role and market pages come from Jobicy, and they never change a score.</p>
           </section>
           <section>
             <h2>Filters</h2>
             <p>By default the list leaves out roles that need less preparation than your past jobs, and roles that use under half of your skills. Without these, simple jobs you are overqualified for would top the list. Filters only hide roles. You can turn them off.</p>
+          </section>
+          <section>
+            <h2>Questions and advice</h2>
+            <p>The answers on each role page come from running the same formula again with one thing changed, such as a gap closed or a longer study week. They are arithmetic, not a chatbot.</p>
           </section>
           <section>
             <h2>Career paths</h2>

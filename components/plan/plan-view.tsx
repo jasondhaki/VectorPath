@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { stateActionClass } from "@/components/shared/state-panel";
 import { useProgress } from "@/components/workspace/profile-store";
 import { useWorkspace } from "@/components/workspace/workspace";
-import { searchLinks, STARTERS } from "@/lib/config/starters";
+import { searchLinks, STARTERS, STARTERS_CHECKED } from "@/lib/config/starters";
 import { planFor } from "@/lib/domain/match/engine";
 import { estimatedLearningCompletion } from "@/lib/domain/plan/phases";
 
@@ -87,7 +87,7 @@ export function PlanView({ soc }: { soc: string }) {
                           <span className="text-sm tabular-nums text-foreground-secondary">{formatHours(s.hours)}</span>
                         </label>
                         <p className="flex flex-wrap gap-x-5 pl-8 text-sm text-muted-foreground">
-                          {starter && <a href={starter.url} className={linkClass}>Start with {starter.title} ({starter.provider}, {formatMinutes(starter.minutes)})</a>}
+                          {starter && <a href={starter.url} className={linkClass}>Start with {starter.title} ({starter.provider}{starter.minutes ? `, ${formatMinutes(starter.minutes)}` : ""})</a>}
                           {searchLinks(label).map((l) => <a key={l.provider} href={l.url} className="underline underline-offset-4 hover:text-foreground">Search {l.provider}</a>)}
                         </p>
                       </li>
@@ -98,7 +98,7 @@ export function PlanView({ soc }: { soc: string }) {
             ))}
           </ol>
           <div className="mt-10 max-w-[68ch] space-y-2 text-sm leading-relaxed text-muted-foreground">
-            <p>Hours are planning defaults: 20 for a tool, 30 for a knowledge area and 15 for any other skill, reduced by what is already known. Search links open results nobody at VectorPath has reviewed.</p>
+            <p>Hours are planning defaults: 20 for a tool, 30 for a knowledge area and 15 for any other skill, reduced by what is already known. “Start with” links are free and were last checked on {formatDate(STARTERS_CHECKED)}, but no subject expert has reviewed them. Search links open unreviewed results.</p>
             <p>The date is when the study could be finished, rounded up to a full week. It says nothing about when, or whether, someone gets hired, and it leaves out any licence or degree the job needs.</p>
           </div>
         </>

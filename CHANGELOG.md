@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 — Free-tier features (branch `w03-free-tier-features`)
+
+- CV files: PDF, Word and text files up to 4,000,000 bytes are read in the browser. They suggest skills and past jobs with quotes, and nothing is added until the person confirms it. The file and its text are never sent anywhere.
+- Optional accounts (D28): email and password sign-in on Neon's free plan. The profile and plan progress follow the person between devices; CV quotes are left out. Accounts can be deleted from the account page. There is no password reset yet.
+- Remote job ads from Jobicy on market and role pages (D29), limited to ads open to people in the chosen country. They never change a score.
+- Starting courses for 39 skills, up from 7: Microsoft Learn, OpenStax and MIT OpenCourseWare. Links were checked; no subject expert reviewed them.
+- Questions about each role, answered by recalculating the score with one thing changed. No language model is involved.
+- Not included: a language-model advisor, future outlook, Adzuna job counts and salaries, and the accuracy benchmark. No tracker unit is completed by this work.
+
 ## 2026-12-24 — Public demo slice (branch `w02-demo-slice`)
 
 - New UI: landing page, four fictional demo profiles, skills, opportunities, role detail, learning plan, career paths, job comparison, market, methodology and privacy pages, plus a profile the visitor creates and can export or delete.

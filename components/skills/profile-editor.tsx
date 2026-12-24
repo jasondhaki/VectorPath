@@ -65,12 +65,13 @@ export function HeldRoles({ refData, profile, update }: Props) {
   );
 }
 
+const withSkills = (profile: Profile, skills: Profile["skills"]): Pick<Profile, "skills" | "removed"> => ({
+  skills: [...profile.skills, ...skills.filter((s) => !profile.skills.some((h) => h.id === s.id))].slice(0, 200),
+  removed: profile.removed.filter((id) => !skills.some((s) => s.id === id)),
+});
+
 export function OwnSkills({ refData, profile, update }: Props) {
   const have = new Set(profile.skills.map((s) => s.id));
-  const add = (skills: Profile["skills"]) => update({
-    skills: [...profile.skills, ...skills.filter((s) => !have.has(s.id))].slice(0, 200),
-    removed: profile.removed.filter((id) => !skills.some((s) => s.id === id)),
-  });
   return (
     <div className="space-y-6">
       {profile.skills.length > 0 && (
@@ -93,17 +94,21 @@ export function OwnSkills({ refData, profile, update }: Props) {
           })}
         </ul>
       )}
-      <SkillPicker refData={refData} label="Add a skill or tool" exclude={have} onPick={(id) => add([{ id, level: 2, source: "manual" }])} />
-      <details className={panelClass}>
-        <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">Find skills in your CV text</summary>
-        <div className="border-t border-border p-4">
-          <TextMatcher
-            refData={refData} label="CV text" allowFile exclude={have} action="Find skills" confirm="Add"
-            hint="The text is read on this device and never uploaded. Emails, phone numbers, links and address lines are stripped first. Only the skills you confirm are kept, each with its short quote."
-            onConfirm={(c) => add(c.map((x) => ({ id: x.id, level: 2 as const, source: "cv" as const, quote: x.quote.slice(0, 400) })))}
-          />
-        </div>
-      </details>
+      <SkillPicker refData={refData} label="Add a skill or tool" exclude={have} onPick={(id) => update(withSkills(profile, [{ id, level: 2, source: "manual" }]))} />
     </div>
+  );
+}
+
+/** Reads a CV file or pasted text on this device; adds only what the person confirms. */
+export function CvImport({ refData, profile, update }: Props) {
+  return (
+    <TextMatcher
+      refData={refData} label="Or paste your CV text" allowFile suggestJobs exclude={new Set(profile.skills.map((s) => s.id))} action="Find skills" confirm="Add"
+      hint="Emails, phone numbers, links and address lines are stripped first. Only what you confirm is kept, each skill with its short quote."
+      onConfirm={(skills, jobs) => update({
+        ...withSkills(profile, skills.map((x) => ({ id: x.id, level: 2 as const, source: "cv" as const, quote: x.quote.slice(0, 400) }))),
+        roles: [...profile.roles, ...jobs.filter((j) => !profile.roles.some((r) => r.soc === j.soc)).map((j) => ({ soc: j.soc, years: 2 }))].slice(0, 10),
+      })}
+    />
   );
 }

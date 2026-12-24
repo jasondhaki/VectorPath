@@ -1,6 +1,6 @@
 # VectorPath
 
-AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It needs no database, keys or account. Database sessions, CV file upload, live job ads and the benchmark are not built.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
+AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It runs without a database, keys or an account. With two free services connected it also offers optional accounts and remote job ads. The language-model advisor, outlook and benchmark are not built.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
 
 ## Requirements
 
@@ -17,7 +17,12 @@ npx playwright install chromium
 
 ## Deployment
 
-Live demo: <https://vectorpath-three.vercel.app>. It deploys to Vercel as a Next.js project (`vercel.json`, region `sin1`). Set one variable, `NEXT_PUBLIC_APP_URL`, to the exact public origin before building. No database or secret is needed. To roll back, promote the previous deployment.
+Live demo: <https://vectorpath-three.vercel.app>. It deploys to Vercel as a Next.js project (`vercel.json`, region `sin1`). Set `NEXT_PUBLIC_APP_URL` to the exact public origin before building. That alone runs the full demo. To roll back, promote the previous deployment.
+
+Two optional features each switch on with their own settings, and stay cleanly off without them:
+
+- **Remote job ads:** set `DATA_MODE=live`. The Jobicy feed needs no key and is cached for six hours.
+- **Accounts:** create a free Neon project, enable Neon Auth (Better Auth) and the Data API with Neon Auth as its provider and no default grants, then run [`prisma/neon/accounts.sql`](prisma/neon/accounts.sql) once. Add the site's origin as a trusted domain. Set `NEON_AUTH_BASE_URL`, `NEON_DATA_API_URL` and a random `NEON_AUTH_COOKIE_SECRET` of at least 32 characters. The app holds no database password; row policies keep accounts apart.
 
 ## Local database (U03)
 

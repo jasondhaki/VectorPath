@@ -17,9 +17,9 @@ export default defineConfig({
   timeout: 60_000,
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
-    { name: "w375", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "mobile.spec.ts", "journeys.spec.ts"], use: { ...desktop, viewport: { width: 375, height: 812 } } },
+    { name: "w375", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "mobile.spec.ts", "journeys.spec.ts", "account.spec.ts"], use: { ...desktop, viewport: { width: 375, height: 812 } } },
     { name: "w1024", testMatch: ["shell.spec.ts", "rail.spec.ts"], use: { ...desktop, viewport: { width: 1024, height: 768 } } },
-    { name: "w1440", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "wide.spec.ts", "journeys.spec.ts"], use: { ...desktop, viewport: { width: 1440, height: 900 } } },
+    { name: "w1440", testMatch: ["scaffold.spec.ts", "shell.spec.ts", "wide.spec.ts", "journeys.spec.ts", "account.spec.ts"], use: { ...desktop, viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: `npx next build && npx next start -p ${PORT}`,

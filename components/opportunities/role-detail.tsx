@@ -12,6 +12,8 @@ import { stateActionClass, stateSecondaryActionClass } from "@/components/shared
 import { useWorkspace } from "@/components/workspace/workspace";
 import { IN_COUNTRY, NO_FORECAST, NO_JOBS } from "@/lib/config/regions";
 import type { RoleMatch } from "@/lib/domain/match/engine";
+import { RemoteJobs } from "@/components/market/remote-jobs";
+import { RoleAdvice } from "./role-advice";
 import { GreenMark } from "./role-row";
 
 const FactsSchema = z.record(z.string(), z.object({ description: z.string(), tasks: z.array(z.string()), education: z.array(z.object({ label: z.string(), percent: z.number() })) }));
@@ -88,6 +90,8 @@ export function RoleDetail({ soc }: { soc: string }) {
         </div>
       </section>
 
+      <RoleAdvice match={match} />
+
       <section aria-labelledby="gaps">
         <h2 id="gaps" className="text-xl font-semibold">What the role asks for</h2>
         <p className="mb-6 mt-2 max-w-[68ch] text-sm leading-relaxed text-foreground-secondary">
@@ -112,6 +116,11 @@ export function RoleDetail({ soc }: { soc: string }) {
           <p>{NO_JOBS[profile.country]}</p>
           <p className="text-sm text-muted-foreground">Data support: {demand.support}. World Bank data recorded {formatDate(ctx.macro.recordedOn)}. <Link href={`/market/${profile.country}`} className={linkClass}>See the country’s sectors</Link></p>
         </div>
+      </section>
+
+      <section aria-labelledby="ads">
+        <h2 id="ads" className="mb-3 text-xl font-semibold">Remote job ads</h2>
+        <RemoteJobs country={profile.country} role={{ soc, title: role.title }} />
       </section>
 
       <section aria-labelledby="work">

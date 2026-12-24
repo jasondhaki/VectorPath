@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { compareJob, createContext, demandInput, MacroFileSchema, createMatches, ProfileSchema, rankFor, resolveSkills, type Profile } from "@/lib/domain/match/engine";
 import { CoreFileSchema, decodeReference } from "@/lib/domain/match/reference";
-import { matchText } from "@/lib/domain/match/text-match";
+import { matchText, matchTitles } from "@/lib/domain/match/text-match";
 import { enumeratePaths, PATH_LIMITS, selectRoutes } from "@/lib/domain/paths/search";
 import { STARTERS } from "@/lib/config/starters";
 
@@ -99,6 +99,26 @@ describe("text matching", () => {
     expect(names("I had access to word of the project and can c the edge.")).toEqual([]);
     expect(names("Skills: Python, R, C++")).toEqual(["Python", "R", "C++"]);
     expect(names("JavaScript")).toEqual(["JavaScript"]);
+  });
+});
+
+describe("job title suggestions", () => {
+  const titles = json("public/reference/titles.json") as Record<string, string[]>;
+  const found = (t: string) => matchTitles(ref, titles, t);
+  it("finds a held title with an exact quote and ignores one-word titles", () => {
+    const text = "Rafi\nWeb Developer, 2019 to 2023\nReported to the manager.";
+    const hits = found(text);
+    expect(hits.length).toBeGreaterThan(0);
+    for (const h of hits) {
+      expect(h.via.toLowerCase()).toBe("web developer");
+      expect(text).toContain(h.quote);
+      expect(ref.roles.has(h.soc)).toBe(true);
+    }
+    expect(found("Manager. Driver. Teacher.")).toEqual([]);
+    expect(found("Cobweb developers")).toEqual([]);
+  });
+  it("suggests at most six", () => {
+    expect(found([...ref.roles.values()].slice(0, 40).map((r) => r.title).join("\n"))).toHaveLength(6);
   });
 });
 

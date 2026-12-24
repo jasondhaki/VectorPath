@@ -32,6 +32,10 @@ export const envSchema = z.object({
   ADZUNA_LIMIT_MONTH: z.coerce.number().int().nonnegative().max(2300).default(2300),
   LIGHTCAST_CLIENT_ID: optional,
   LIGHTCAST_CLIENT_SECRET: optional,
+  // Optional accounts (D28). All three or none; without them the app stays browser-only.
+  NEON_AUTH_BASE_URL: z.url().optional(),
+  NEON_DATA_API_URL: z.url().optional(),
+  NEON_AUTH_COOKIE_SECRET: z.string().min(32).optional(),
   CV_ANALYZE_DAILY_CAP: z.coerce.number().int().positive().optional(),
 }).superRefine((env, ctx) => {
   // Live model processing fails closed without a global analysis cap (CLAUDE.md §6).

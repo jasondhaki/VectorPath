@@ -5,7 +5,7 @@ import { CATEGORY, CATEGORY_ORDER, levelWord, plural } from "@/components/shared
 import { PageHeader } from "@/components/shared/page-header";
 import { stateSecondaryActionClass } from "@/components/shared/state-panel";
 import { useWorkspace } from "@/components/workspace/workspace";
-import { HeldRoles, OwnSkills, RemoveButton } from "./profile-editor";
+import { CvImport, HeldRoles, OwnSkills, RemoveButton } from "./profile-editor";
 
 export function SkillsView() {
   const { ctx, profile, update } = useWorkspace();
@@ -23,6 +23,10 @@ export function SkillsView() {
         <section aria-labelledby="own">
           <h2 id="own" className="mb-4 text-xl font-semibold">Confirmed skills</h2>
           <OwnSkills refData={ref} profile={profile} update={update} />
+          <details className={`${panelClass} mt-6`}>
+            <summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium">Add from a CV file or text</summary>
+            <div className="border-t border-border p-4"><CvImport refData={ref} profile={profile} update={update} /></div>
+          </details>
         </section>
         <section aria-labelledby="inferred">
           <h2 id="inferred" className="text-xl font-semibold">Suggested from jobs held</h2>

@@ -365,3 +365,12 @@ The project owner confirmed VectorPath is a **non-commercial buildfest demonstra
 | Industry news corpus | Curated, pre-filtered local JSON corpus of public tech/labor-shift articles plus historical O*NET task deltas, embedded at seed time, for cited 10-year role outlooks. Each entry records URL, publisher, date, usage/license basis and a short excerpt; no bulk Common Crawl download. Entries are real, attributable articles — never generated. |
 
 Recorded fixtures live under [`data/fixtures/`](data/fixtures/) per provider, with provenance manifests, as §4 requires.
+
+### 12.6 Free-tier demo features (2026-12-24)
+
+The owner asked for file upload, accounts and the other missing features in the demo, on free tiers.
+
+- **CV files** are parsed in the browser, not in a request handler. §6.2 limits still apply: 4,000,000 bytes, 50,000 characters, no stored file. Suggestions keep a verified quote and need confirmation (I08).
+- **Accounts** use Neon Auth and the Neon Data API in a separate free project. The app calls the Data API with the signed-in person's own short-lived token, so row-level security decides access and no database password exists in the app. Requests pass the same-origin check, are never cached, and are validated on read and write. CV quotes are removed before saving, because address redaction is incomplete (BUG-W01-001). Deleting the account cascades to its sessions and profile. The guest model in §6.1 is unchanged and stays the default.
+- **Remote job ads** come from Jobicy's public feed: server-side, cached six hours, credited, linked to the original page. Only a country is sent. They are display-only: Demand (§7.4) still treats posting evidence as absent.
+- **Role questions** are deterministic recalculations of the existing formula. No scoring rule changed.

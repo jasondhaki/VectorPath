@@ -8,7 +8,7 @@ import type { Reference } from "@/lib/domain/match/reference";
 
 const TitlesSchema = z.record(z.string(), z.array(z.string()));
 let titles: Promise<Record<string, string[]>> | null = null;
-const loadTitles = () => (titles ??= fetch("/reference/titles.json").then((r) => r.json()).then((j: unknown) => TitlesSchema.parse(j)).catch(() => {
+export const loadTitles = () => (titles ??= fetch("/reference/titles.json").then((r) => r.json()).then((j: unknown) => TitlesSchema.parse(j)).catch(() => {
   titles = null; // official titles still work without this file
   return {};
 }));
