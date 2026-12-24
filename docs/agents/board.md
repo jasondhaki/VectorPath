@@ -45,7 +45,7 @@ Last updated: 2026-10-21 by lead.
 
 ## Demo slice — 2026-12-24 (lead, single session)
 
-- Branch `w02-demo-slice`. Owner request: improve the UI, push and deploy. Scope and limits: tracker §1. Grant `W02-demo-slice` in `.claude/ownership.json`.
+- Branch `w02-demo-slice`. Owner request: improve the UI, push and deploy. Scope and limits: tracker §1. The lead held a temporary write grant (`W02-demo-slice`) for the slice; it was closed and removed the same day.
 - W02 work in the tree before this session (U04, U05, U06, U16, BUG-W01-004) is committed separately and unchanged.
 
 ## Locks and grants
