@@ -17,7 +17,7 @@ npx playwright install chromium
 
 ## Deployment
 
-Live demo: <https://vectorpath-three.vercel.app>. It deploys to Vercel as a Next.js project (`vercel.json`, region `sin1`). Set `NEXT_PUBLIC_APP_URL` to the exact public origin before building. That alone runs the full demo. To roll back, promote the previous deployment.
+Live demo: <https://vectorpath-career.vercel.app>. It deploys to Vercel as a Next.js project (`vercel.json`, region `sin1`). Set `NEXT_PUBLIC_APP_URL` to the exact public origin before building. That alone runs the full demo. If the site moves again, set `NEXT_PUBLIC_OLD_ORIGIN` to the previous origin and keep it attached to the project: it then redirects here and hands over profiles saved in the browser. To roll back, promote the previous deployment.
 
 Two optional features each switch on with their own settings, and stay cleanly off without them:
 

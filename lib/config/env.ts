@@ -10,6 +10,8 @@ export const envSchema = z.object({
   TEST_DATABASE_URL: optional,
   SESSION_SECRET: optional,
   NEXT_PUBLIC_APP_URL: z.url().default("http://localhost:3000"),
+  /** The previous public address, if the site moved (D31). Read in lib/config/move.ts. */
+  NEXT_PUBLIC_OLD_ORIGIN: z.url().optional(),
   DATA_MODE: z.enum(["live", "fixtures"]).default("fixtures"),
   LLM_MODE: z.enum(["live", "mock"]).default("mock"),
   PERSONAL_LLM_ENABLED: flag,

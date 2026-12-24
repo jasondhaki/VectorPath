@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — New address
+
+- The site is now at vectorpath-career.vercel.app. The old address opens the same page there and moves any profile saved only in the browser. Accounts work as before, after signing in once at the new address.
+
 ## 2026-12-24 — Free-tier features (branch `w03-free-tier-features`)
 
 - CV files: PDF, Word and text files up to 4,000,000 bytes are read in the browser. They suggest skills and past jobs with quotes, and nothing is added until the person confirms it. The file and its text are never sent anywhere.

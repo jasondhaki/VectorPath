@@ -328,6 +328,7 @@ Status vocabulary: pending, building, in review, blocked, verified, approved def
 | D28 | 2026-12-24 owner: optional accounts in the demo on a free tier. Neon Auth with the Neon Data API and row-level security; guest use stays the default; CV quotes are never saved to an account; no password reset yet. |
 | D29 | 2026-12-24 owner: live job ads on a free tier. Jobicy's keyless public feed, display-only, filtered to regions that include the country; scoring is unchanged. |
 | D30 | 2026-12-24 owner: features that need a paid key or outside input (AI chat, Adzuna job counts and salaries, future outlook, benchmark) are shown in the app before they work. Each says it is not connected and shows no sample answer or figure. U12, U32, U34 and U36 stay open. |
+| D31 | 2026-12-25 owner: the public address is vectorpath-career.vercel.app. The old address, vectorpath-three.vercel.app, stays attached, redirects every page and hands over browser-only profiles; its copy is deleted once the new one is saved. |
 
 ## 11. Submission checklist
 

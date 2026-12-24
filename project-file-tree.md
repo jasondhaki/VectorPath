@@ -113,6 +113,7 @@ All pages render through services. All mutations are backend-owned actions or ha
 | [`app/p/[profileId]/export/page.tsx`](app/p/[profileId]/export/page.tsx) | Print-friendly plan selection; U38 |
 | [`app/market/[country]/page.tsx`](app/market/[country]/page.tsx), [`app/market/[country]/loading.tsx`](app/market/[country]/loading.tsx), [`app/market/[country]/error.tsx`](app/market/[country]/error.tsx) | Public regional pulse |
 | [`app/methodology/page.tsx`](app/methodology/page.tsx) | Sources, licenses, limitations, formulas and measured evaluation |
+| [`app/moved/page.tsx`](app/moved/page.tsx) | Hand-over from the previous public address, including a browser-only profile (D31) |
 | [`app/account/page.tsx`](app/account/page.tsx) | Optional account: sign up, sign in, choose a profile, sign out, delete (D28) |
 | [`app/privacy/page.tsx`](app/privacy/page.tsx), [`app/privacy/actions.ts`](app/privacy/actions.ts) | Consent, retention, export and confirmed deletion |
 | [`app/dev/components/page.tsx`](app/dev/components/page.tsx) | Contract-fixture component gallery; not found in production |

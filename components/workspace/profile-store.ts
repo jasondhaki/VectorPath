@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { z } from "zod";
 import { BROWSER_PROFILE_ID } from "@/lib/config/site";
 import { AccountDataSchema, type AccountData } from "@/lib/domain/match/account";
 import { ProfileSchema, type Profile } from "@/lib/domain/match/engine";
@@ -112,6 +113,21 @@ function parseProgress(raw: string): Set<string> {
 
 export const deleteBrowserData = () => setLink(null) && write(PROFILE_KEY, null) && write(PROGRESS_KEY, null);
 export const exportBrowserData = () => JSON.stringify({ exportedFrom: "VectorPath", profile: loadProfile(), completed: [...parseProgress(read(PROGRESS_KEY) ?? EMPTY)] }, null, 2);
+
+const ExportSchema = z.object({ profile: ProfileSchema, completed: z.array(z.string()) });
+export type BrowserExport = z.infer<typeof ExportSchema>;
+/** Reads an encoded export back, or null when it is not one. */
+export function readExport(encoded: string): BrowserExport | null {
+  try {
+    const parsed = ExportSchema.safeParse(JSON.parse(decodeURIComponent(encoded)));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+/** Replaces this browser's copy, quotes included. It starts unlinked: signing in links it to an account again. */
+export const importBrowserData = (d: BrowserExport) =>
+  setLink(null) && write(PROFILE_KEY, JSON.stringify({ ...d.profile, id: BROWSER_PROFILE_ID, kind: "browser" })) && write(PROGRESS_KEY, JSON.stringify(d.completed));
 
 const LAST_KEY = "vectorpath.last";
 /** Remembers which profile this tab was viewing, for the way back from public pages. */
