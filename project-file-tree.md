@@ -120,8 +120,9 @@ All pages render through services. All mutations are backend-owned actions or ha
 | [`app/api/cv/analyze/route.ts`](app/api/cv/analyze/route.ts) | Bounded streamed upload analysis |
 | [`app/api/cv/status/[analysisId]/route.ts`](app/api/cv/status/[analysisId]/route.ts) | Owner-only recovery/status lookup, not a background worker |
 | [`app/api/jobs/route.ts`](app/api/jobs/route.ts) | Cached public remote-ad lookup by country; persona pages call it only when someone asks |
+| [`app/api/listings/route.ts`](app/api/listings/route.ts) | Cached Adzuna ads by country and known role code (D32) |
 | [`app/api/account/route.ts`](app/api/account/route.ts), [`app/api/account/session/route.ts`](app/api/account/session/route.ts) | Owner-only saved profile (read, save, delete account) and sign-in, sign-up, sign-out; no-store |
-| [`app/api/advisor/route.ts`](app/api/advisor/route.ts) | Authorized, rate-limited grounded response stream; U36 |
+| [`app/api/advisor/route.ts`](app/api/advisor/route.ts) | General careers chat on Gemini: status and rate-limited answers, no profile data (D32); grounded advisor stays U36 |
 | [`app/api/privacy/export/route.ts`](app/api/privacy/export/route.ts) | Owner-only JSON download; no-store |
 | [`app/api/plans/[planId]/export/route.ts`](app/api/plans/[planId]/export/route.ts) | Authorized Markdown plan download; U38 |
 | [`app/api/health/route.ts`](app/api/health/route.ts) | Minimal liveness; no secrets or provider payloads |

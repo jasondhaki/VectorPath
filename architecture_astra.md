@@ -328,8 +328,8 @@ The project owner confirmed VectorPath is a **non-commercial buildfest demonstra
 ### 12.1 One model switch: GEMINI_TIER
 
 - GEMINI_TIER is unpaid (default) or paid, with GEMINI_API_KEY. The personal processor is **paid Gemini only when GEMINI_TIER=paid, a key is present and LLM_MODE=live**. In every other combination, personal tasks use the deterministic local engine in §12.2. Configuration is validated once in [`lib/config/env.ts`](lib/config/env.ts); [`lib/llm/`](lib/llm/) reads the resolved mode and never branches on raw environment strings.
-- **Unpaid tier:** general, public, non-personal tasks only — offline seed-time reference embeddings and public-role outlook drafts from the curated public corpus. Request handlers serving users never call the unpaid tier, because the unpaid terms forbid UK/EEA-facing use and personal data. A token bucket caps calls at 10 per minute; HTTP 429 falls back to the committed precomputed output, otherwise unavailable.
-- **Paid tier:** CV/JD extraction, match explanations and the advisor for all regions, including GB, through the same Zod task schemas, quote verification and grounding validation. The generation model is gemini-2.5-flash, availability rechecked when the key is added.
+- **Unpaid tier:** general, public, non-personal tasks only — offline seed-time reference embeddings and public-role outlook drafts from the curated public corpus. Request handlers serving users never call the unpaid tier, because the unpaid terms forbid UK/EEA-facing use and personal data. The one exception is the general AI chat in §12.7 (D32). A token bucket caps calls at 10 per minute; HTTP 429 falls back to the committed precomputed output, otherwise unavailable.
+- **Paid tier:** CV/JD extraction, match explanations and the advisor for all regions, including GB, through the same Zod task schemas, quote verification and grounding validation. The generation model is gemini-3.8-flash (gemini-2.5-flash was shut down on 2026-12-01).
 - Groq stays optional and disabled: PERSONAL_LLM_ENABLED=false. Paid Anthropic/OpenAI, paid queues and other paid services are not used.
 
 ### 12.2 Deterministic local engine (personal processing without a model)
@@ -374,3 +374,11 @@ The owner asked for file upload, accounts and the other missing features in the 
 - **Accounts** use Neon Auth and the Neon Data API in a separate free project. The app calls the Data API with the signed-in person's own short-lived token, so row-level security decides access and no database password exists in the app. Requests pass the same-origin check, are never cached, and are validated on read and write. CV quotes are removed before saving, because address redaction is incomplete (BUG-W01-001). Deleting the account cascades to its sessions and profile. The guest model in §6.1 is unchanged and stays the default.
 - **Remote job ads** come from Jobicy's public feed: server-side, cached six hours, credited, linked to the original page. Only a country is sent. They are display-only: Demand (§7.4) still treats posting evidence as absent.
 - **Role questions** are deterministic recalculations of the existing formula. No scoring rule changed.
+
+### 12.7 Free Adzuna and Gemini keys (2026-12-25, D32)
+
+**AI chat.** General careers questions only, on the unpaid Gemini tier. The request schema has no field for a profile, CV or score; it holds the typed question, earlier turns and an optional public role code. The server strips contact details, adds public O*NET facts for the chosen role and calls Gemini. Visitors must tick that they are 18 or older and will not type private details, and are told that Google may use and review the text. Visitors from the UK, EEA, Switzerland or an unknown place are not served unless `GEMINI_TIER=paid`. Answers are labelled as AI, lose any web address, never carry figures by instruction, and never change a score. Redaction is minimization: someone can still type something personal, and the owner accepted that remaining risk.
+
+**Adzuna.** Ads and Jobsworth salary estimates, each with its required label. Free use does not cover publishing vacancy counts or average salaries, so the response's `count` and `mean` are not read. Only a country and a public job title are sent. Results are cached for 12 hours. Demand (§7.4) still treats posting evidence as absent.
+
+**Limits.** Both use counters in server memory, per instance, because the demo has no database attached. They are weaker than the atomic budgets in §4 (U05). Both providers enforce their own free quota as well.

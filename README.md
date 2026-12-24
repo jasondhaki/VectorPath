@@ -1,6 +1,6 @@
 # VectorPath
 
-AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It runs without a database, keys or an account. With two free services connected it also offers optional accounts and remote job ads. AI chat, job counts and salaries, future outlook and the accuracy benchmark have screens, but nothing is connected behind them yet.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
+AI career-intelligence web app: confirmed skills, explainable Fit/Reach/Demand matching, regional evidence and free learning plans. **Status: a public demo that runs in the browser on committed O*NET and World Bank data, on top of the W01 foundations. It runs without a database, keys or an account. With two free services connected it also offers optional accounts and remote job ads. Free Gemini and Adzuna keys add a general AI chat and local job ads. Future outlook and the accuracy benchmark have screens, but nothing is connected behind them yet.** Verified state: [progress-tracker_astra.md](progress-tracker_astra.md) §1.
 
 ## Requirements
 
@@ -19,9 +19,11 @@ npx playwright install chromium
 
 Live demo: <https://vectorpath-career.vercel.app>. It deploys to Vercel as a Next.js project (`vercel.json`, region `sin1`). Set `NEXT_PUBLIC_APP_URL` to the exact public origin before building. That alone runs the full demo. If the site moves again, set `NEXT_PUBLIC_OLD_ORIGIN` to the previous origin and keep it attached to the project: it then redirects here and hands over profiles saved in the browser. To roll back, promote the previous deployment.
 
-Two optional features each switch on with their own settings, and stay cleanly off without them:
+Four optional features each switch on with their own settings, and stay cleanly off without them:
 
 - **Remote job ads:** set `DATA_MODE=live`. The Jobicy feed needs no key and is cached for six hours.
+- **Adzuna job ads:** `DATA_MODE=live` with `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
+- **AI chat:** `LLM_MODE=live`, `GEMINI_API_KEY` and a `CV_ANALYZE_DAILY_CAP` (any positive number; live mode refuses to start without it). Leave `GEMINI_TIER=unpaid` for a free key. Put real keys in `.env.local`, never in `.env.example`.
 - **Accounts:** create a free Neon project, enable Neon Auth (Better Auth) and the Data API with Neon Auth as its provider and no default grants, then run [`prisma/neon/accounts.sql`](prisma/neon/accounts.sql) once. Add the site's origin as a trusted domain. Set `NEON_AUTH_BASE_URL`, `NEON_DATA_API_URL` and a random `NEON_AUTH_COOKIE_SECRET` of at least 32 characters. The app holds no database password; row policies keep accounts apart.
 
 ## Local database (U03)

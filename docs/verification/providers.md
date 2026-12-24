@@ -214,6 +214,13 @@ Owner sign-off resolves *decisions* (eligibility, which processor is allowed, wh
 
 - Microsoft Learn catalog API, OpenStax books API and individual MIT OpenCourseWare pages, checked 2026-12-24: every linked title is listed as current and its page responds without payment or sign-in. The Open University's OpenLearn blocks automated checks, so only its search page is linked.
 
+### Gemini and Adzuna free keys, rechecked 2026-12-25
+
+- Gemini terms (<https://ai.google.dev/gemini-api/terms>, effective 2026-03-23): unpaid content may improve Google products and be read by reviewers; no personal information; only paid keys for visitors in the EEA, Switzerland and the UK; users must be 18 or older, and apps must not be likely to be used by under-18s. The terms also describe the service as for professional or business use, not consumer use.
+- Models: `gemini-3.8-flash` is stable and free of charge on the standard tier. `gemini-2.5-flash` was shut down on 2026-12-01.
+- Adzuna terms (<https://developer.adzuna.com/docs/terms_of_service>): showing ads and Jobsworth estimates with labels, to everyone, is free. Vacancy counts, average salaries, full descriptions and pages behind a login need a commercial licence. No caching limit is stated; ads must be refreshed regularly.
+- `max_days_old` and `sort_by=date` are used but were not in the readable Adzuna pages; the interactive reference could not be read.
+
 ---
 
 ## Implications for implementation

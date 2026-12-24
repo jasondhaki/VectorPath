@@ -12,7 +12,7 @@ import { stateActionClass, stateSecondaryActionClass } from "@/components/shared
 import { useWorkspace } from "@/components/workspace/workspace";
 import { IN_COUNTRY, NO_FORECAST } from "@/lib/config/regions";
 import type { RoleMatch } from "@/lib/domain/match/engine";
-import { JobFigures } from "@/components/market/job-figures";
+import { LocalJobs } from "@/components/market/local-jobs";
 import { OutlookPanel } from "@/components/outlook/outlook-panel";
 import { RemoteJobs } from "@/components/market/remote-jobs";
 import { RoleAdvice } from "./role-advice";
@@ -119,9 +119,9 @@ export function RoleDetail({ soc }: { soc: string }) {
         </div>
       </section>
 
-      <section aria-labelledby="figures">
-        <h2 id="figures" className="mb-4 text-xl font-semibold">Job counts and salaries</h2>
-        <JobFigures country={profile.country} />
+      <section aria-labelledby="adzuna">
+        <h2 id="adzuna" className="mb-3 text-xl font-semibold">Jobs and salaries</h2>
+        <LocalJobs country={profile.country} role={{ soc, title: role.title }} />
       </section>
 
       <section aria-labelledby="ads">

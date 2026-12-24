@@ -20,7 +20,7 @@ export const envSchema = z.object({
   GROQ_API_KEY: optional,
   GEMINI_TIER: z.enum(["unpaid", "paid"]).default("unpaid"),
   GEMINI_API_KEY: optional,
-  LLM_GENERAL_MODEL: z.string().min(1).default("gemini-2.5-flash"),
+  LLM_GENERAL_MODEL: z.string().min(1).default("gemini-3.8-flash"),
   EMBEDDING_MODEL: z.string().min(1).default("gemini-embedding-001"),
   // Database columns are vector(768); any other dimension needs re-embedding and a migration (I13).
   EMBEDDING_DIM: z.coerce.number().pipe(z.literal(768)).default(768),

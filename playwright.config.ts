@@ -31,6 +31,10 @@ export default defineConfig({
       NEXT_PUBLIC_APP_URL: `http://localhost:${PORT}`,
       // The same server under a second name stands in for the previous address (move.spec.ts).
       NEXT_PUBLIC_OLD_ORIGIN: `http://127.0.0.1:${PORT}`,
+      // Empty, so keys in a local settings file are never used by tests.
+      ADZUNA_APP_ID: "",
+      ADZUNA_APP_KEY: "",
+      GEMINI_API_KEY: "",
       DATA_MODE: "fixtures",
       LLM_MODE: "mock",
       PERSONAL_LLM_ENABLED: "false",

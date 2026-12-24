@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, expectNoHorizontalOverflow, PERSONA, test } from "./fixtures";
+import { expect, expectNoHorizontalOverflow, PERSONA, runAxe, test } from "./fixtures";
 
 // The sign-in service is external, so these tests stand in for this app's own /api routes. The real service is
 // checked separately (docs/verification/providers.md).
@@ -173,6 +173,7 @@ test("features without a source are shown, say so, and invent nothing", async ({
   const log = page.getByRole("log");
   const requests: string[] = [];
   page.on("request", (r) => { if (r.method() !== "GET") requests.push(r.url()); });
+  await expect(page.getByText(/The AI model is not switched on in this copy/)).toBeVisible();
   await page.getByLabel("Your question").fill("Will I be hired?");
   await page.getByRole("button", { name: "Send" }).click();
   await expect(log.getByText("Will I be hired?")).toBeVisible();
@@ -188,7 +189,66 @@ test("features without a source are shown, say so, and invent nothing", async ({
   await expect(page.getByRole("heading", { name: "Future outlook" })).toBeVisible();
   await expect(page.getByText("Not available yet", { exact: true })).toHaveCount(3);
   await page.goto("/market/GB");
-  await expect(page.getByText("Not connected", { exact: true })).toHaveCount(3);
+  await expect(page.getByText("Adzuna job ads are switched off on this copy of the site.")).toBeVisible();
   await page.goto("/methodology");
   await expect(page.getByText("Not evaluated yet", { exact: true })).toHaveCount(3);
+});
+
+test("AI chat asks for consent, sends only the question and role, and labels the answer", async ({ page }) => {
+  const sent: string[] = [];
+  let fail = false;
+  await page.route("**/api/advisor", (r) => {
+    if (r.request().method() === "GET") return r.fulfill({ json: { data: { status: "ready" } } });
+    sent.push(r.request().postData() ?? "");
+    return fail ? r.fulfill({ status: 429, json: { error: { message: "The free AI limit is used up for now. Try again in a few minutes." } } })
+      : r.fulfill({ json: { data: { text: "Synthetic answer.\n1. First step.", removed: 1 } } });
+  });
+  await page.goto(`${PERSONA}/advisor`);
+  const box = page.getByLabel("Your question");
+  const send = page.getByRole("button", { name: "Send" });
+  await expect(page.getByLabel("Talk about")).toBeVisible();
+  await box.fill("How do I start?");
+  await send.click();
+  expect(sent).toEqual([]); // the browser stops the form until the box is ticked
+  await page.getByRole("checkbox", { name: /I am 18 or older/ }).check();
+  await page.getByLabel("Talk about").selectOption({ index: 1 });
+  await send.click();
+  await expect(page.getByRole("log").getByText(/Synthetic answer/)).toBeVisible();
+  await expect(page.getByText("Written by AI. Check anything important.")).toBeVisible();
+  await expect(page.getByText(/Contact details were removed/)).toBeVisible();
+  const body = JSON.parse(sent[0] ?? "{}") as Record<string, unknown>;
+  expect(Object.keys(body).sort()).toEqual(["agreed", "soc", "turns"]);
+  expect(sent[0]).not.toContain("Kamal");
+  expect(await runAxe(page)).toEqual([]);
+  await expectNoHorizontalOverflow(page);
+  fail = true;
+  await box.fill("And then?");
+  await send.click();
+  await expect(page.getByRole("alert").filter({ hasText: "free AI limit" })).toBeVisible();
+  await expect(box).toHaveValue("And then?");
+  expect(JSON.parse(sent[1] ?? "{}")).toMatchObject({ turns: [{ from: "you" }, { from: "ai" }, { from: "you", text: "And then?" }] });
+});
+
+test("Adzuna ads carry their labels, and estimates are not shown as offers", async ({ page }) => {
+  const ad = (id: string, pay: object | null) => ({ id, title: `Synthetic Job ${id}`, url: `https://www.adzuna.co.uk/jobs/land/ad/${id}`, company: "Example Co", place: "Leeds", posted: "2026-12-20", pay });
+  let status = "ready";
+  await page.route("**/api/listings?*", (r) => r.fulfill({ json: { data: status === "ready" ? { status, ads: [ad("1", { min: 30000, max: 35000, estimated: false }), ad("2", { min: 28000, max: null, estimated: true }), ad("3", null)] } : { status } } }));
+  await page.goto("/market/GB");
+  const list = page.locator("section[aria-labelledby=adzuna]");
+  await expect(list.getByRole("link", { name: "Synthetic Job 1" })).toHaveAttribute("href", "https://www.adzuna.co.uk/jobs/land/ad/1");
+  await expect(list.getByText("£30,000 to £35,000 a year", { exact: true })).toBeVisible();
+  await expect(list.getByText("Estimated £28,000 a year")).toBeVisible();
+  const label = list.getByRole("link", { name: "Adzuna", exact: true });
+  await expect(label).toHaveCount(3);
+  const size = await label.first().boundingBox();
+  expect(size?.width).toBeGreaterThanOrEqual(116);
+  expect(size?.height).toBeGreaterThanOrEqual(23);
+  await expect(list.getByRole("link", { name: "Adzuna Jobsworth" })).toHaveAttribute("title", "Salary estimate powered by Adzuna Jobsworth");
+  expect(await runAxe(page)).toEqual([]);
+  await expectNoHorizontalOverflow(page);
+  status = "busy";
+  await page.reload();
+  await expect(list.getByText(/free Adzuna searches are used up/)).toBeVisible();
+  await page.goto("/market/BD");
+  await expect(list.getByText(/^Adzuna does not publish localized/)).toBeVisible();
 });

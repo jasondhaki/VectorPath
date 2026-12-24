@@ -7,7 +7,7 @@ export function OutlookPanel() {
       status="Not available yet"
       rows={[["Next 5 to 10 years", "How the work may change, marked as a projection"], ["Skills likely to matter more", "Compared with what the role asks for today"], ["Confidence and sources", "How strong the evidence is, with dated links"]]}
     >
-      This needs an AI model and published sources to cite, and neither is connected. Nothing is guessed in the meantime.
+      This needs published sources to cite, and none are connected yet. Nothing is guessed in the meantime.
     </NotConnected>
   );
 }

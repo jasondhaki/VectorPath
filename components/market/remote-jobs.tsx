@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { linkClass, panelClass } from "@/components/shared/controls";
 import { formatDate, plural } from "@/components/shared/format";
+import { money } from "@/components/shared/money";
 import { stateSecondaryActionClass } from "@/components/shared/state-panel";
 import { loadTitles } from "@/components/skills/pickers";
 import { IN_COUNTRY } from "@/lib/config/regions";
@@ -14,13 +15,6 @@ import { adsForRole, JobFeedSchema, type JobAd, type JobFeed } from "@/lib/domai
 const Body = z.object({ data: JobFeedSchema });
 const PAGE = 8;
 
-const money = (n: number, currency: string) => {
-  try {
-    return new Intl.NumberFormat("en-GB", { style: "currency", currency, maximumFractionDigits: 0 }).format(n);
-  } catch {
-    return `${n.toLocaleString("en-GB")} ${currency}`;
-  }
-};
 const pay = ({ min, max, currency, period }: NonNullable<JobAd["pay"]>) => `${money(min, currency)}${max && max > min ? ` to ${money(max, currency)}` : ""}, ${period}`;
 
 /** Current remote ads for a country, or only those whose title fits one role. Role pages wait to be asked, so demo profiles never depend on a live feed. */

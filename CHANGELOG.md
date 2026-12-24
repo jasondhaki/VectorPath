@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 — AI chat and Adzuna jobs
+
+- The AI chat now answers general questions about jobs, skills and learning, using Google Gemini's free tier (D32). It never receives a profile, CV or score. It is for adults and is not offered in the UK, the EEA or Switzerland.
+- Market and role pages show current Adzuna ads for India, the United Kingdom and the United States, with advertised pay or a labelled Adzuna Jobsworth estimate.
+- Job counts and average salaries are left out, because showing them needs a commercial Adzuna licence.
+
 ## 2026-12-25 — New address
 
 - The site is now at vectorpath-career.vercel.app. The old address, vectorpath-three.vercel.app, was removed the same day, so old links no longer open. Accounts work as before, after signing in once at the new address.

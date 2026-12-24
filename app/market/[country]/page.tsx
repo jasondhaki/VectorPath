@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PublicShell } from "@/components/layout/public-shell";
 import { GrowthChart } from "@/components/market/growth-chart";
-import { JobFigures } from "@/components/market/job-figures";
+import { LocalJobs } from "@/components/market/local-jobs";
 import { RemoteJobs } from "@/components/market/remote-jobs";
 import { panelClass } from "@/components/shared/controls";
 import { formatDate } from "@/components/shared/format";
@@ -70,9 +70,9 @@ export default async function Page({ params }: Props) {
           </dl>
         )}
       </section>
-      <section aria-labelledby="figures" className="mt-12">
-        <h2 id="figures" className="mb-4 text-xl font-semibold">Job counts and salaries</h2>
-        <JobFigures country={country} />
+      <section aria-labelledby="adzuna" className="mt-12">
+        <h2 id="adzuna" className="mb-3 scroll-mt-8 text-xl font-semibold">Jobs and salaries</h2>
+        <LocalJobs country={country} />
       </section>
       <section aria-labelledby="jobs" className="mt-12">
         <h2 id="jobs" className="mb-3 scroll-mt-8 text-xl font-semibold">Remote job ads</h2>

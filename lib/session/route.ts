@@ -6,7 +6,7 @@ type Reply = { status: number; body: unknown };
 const error = (status: number, message: string): Reply => ({ status, body: { error: { message } } });
 
 /** Runs a private JSON handler: same-origin check, bounded body, never cached, no internal detail in errors. */
-export async function privateJson(request: Request, run: (body: unknown) => Promise<Reply>): Promise<Response> {
+export async function privateJson(request: Request, run: (body: unknown) => Promise<Reply>, failure = "The account service did not answer. Try again shortly."): Promise<Response> {
   const send = (r: Reply) => Response.json(r.body, { status: r.status, headers: PRIVATE_NO_STORE });
   if (!isAllowedMutation(request.method, request.headers, getEnv().NEXT_PUBLIC_APP_URL)) return send(error(403, "Cross-origin request rejected."));
   let body: unknown = null;
@@ -24,6 +24,6 @@ export async function privateJson(request: Request, run: (body: unknown) => Prom
     return send(await run(body));
   } catch (e) {
     console.error("private route failed:", e instanceof Error ? e.message : "unknown");
-    return send(error(502, "The account service did not answer. Try again shortly."));
+    return send(error(502, failure));
   }
 }

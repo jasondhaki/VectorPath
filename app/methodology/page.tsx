@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <PublicShell>
       <div className="max-w-3xl">
-        <PageHeader title="How the scores work">Fixed formulas do the scoring, in your browser. No AI model writes a score, a fact or a recommendation here.</PageHeader>
+        <PageHeader title="How the scores work">Fixed formulas do the scoring, in your browser. No AI model writes a score, a fact or a recommendation. Only the AI chat page uses one, and it says so.</PageHeader>
         <div className="space-y-10 leading-relaxed text-foreground-secondary [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_p+p]:mt-3">
           <section>
             <h2>Opportunity</h2>
@@ -30,7 +30,7 @@ export default function Page() {
           </section>
           <section>
             <h2>Demand</h2>
-            <p>How the role’s sector has been growing in the chosen country, from World Bank figures, with a growth forecast where one exists. It covers four broad sectors, so it says little about one specific job. Vacancy counts and salaries are not part of it. The remote ads shown on role and market pages come from Jobicy, and they never change a score.</p>
+            <p>How the role’s sector has been growing in the chosen country, from World Bank figures, with a growth forecast where one exists. It covers four broad sectors, so it says little about one specific job. Vacancy counts and salaries are not part of it. The ads shown on role and market pages come from Adzuna and Jobicy, and they never change a score. Salaries marked “Adzuna Jobsworth” are Adzuna’s own estimates, not the employer’s figure.</p>
           </section>
           <section>
             <h2>Filters</h2>
@@ -38,7 +38,8 @@ export default function Page() {
           </section>
           <section>
             <h2>Questions and advice</h2>
-            <p>The answers on each role page come from running the same formula again with one thing changed, such as a gap closed or a longer study week. They are arithmetic, not a chatbot. The AI chat page offers the same questions. Its AI model is not switched on, so typed questions get no answer.</p>
+            <p>The answers on each role page come from running the same formula again with one thing changed, such as a gap closed or a longer study week. They are arithmetic, not a chatbot.</p>
+            <p>The AI chat page is separate. Google’s Gemini model writes those answers, about jobs and skills in general. It never sees a profile or a score, and nothing it writes changes one.</p>
           </section>
           <section>
             <h2>Career paths</h2>
