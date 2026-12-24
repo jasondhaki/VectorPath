@@ -1,0 +1,13 @@
+{
+  "source": "onet",
+  "version": "31.0",
+  "release": "August 2026",
+  "downloadUrl": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+  "archiveSha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9",
+  "downloadedAt": "2026-10-21",
+  "licenseId": "CC-BY-4.0",
+  "licenseUrl": "https://www.onetcenter.org/license_db.html",
+  "attribution": "This fixture includes information derived and modified from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+  "modifications": "Row subset only: header plus unaltered rows for 11-1011.00 and 47-2111.00 (Content Model Reference limited to the elements present); Read Me, Scales Reference, Job Zone Reference and the two category reference files are copied whole. No cell values were changed.",
+  "purpose": "Recorded-source parser tests for lib/integrations/onet (U06)."
+}

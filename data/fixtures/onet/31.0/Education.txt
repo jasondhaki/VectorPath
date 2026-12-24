@@ -1,0 +1,27 @@
+O*NET-SOC Code	Element ID	Element Name	Scale ID	Category	Data Value	N	Standard Error	Lower CI Bound	Upper CI Bound	Recommend Suppress	Date	Domain Source
+11-1011.00	2.D.1	Required Level of Education	RL	1	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	2	4.46	28	4.1428	0.6307	25.5524	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	3	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	4	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	5	5.15	28	5.2236	0.6000	32.7756	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	6	32.29	28	12.7266	12.6247	61.1586	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	7	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	8	45.91	28	16.6480	17.6593	77.0570	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	9	3.94	28	4.0634	0.4511	27.0734	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	10	0.55	28	0.5831	0.0637	4.6529	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	11	4.92	28	4.7695	0.6342	29.5426	N	08/2023	Incumbent
+11-1011.00	2.D.1	Required Level of Education	RL	12	2.78	28	2.7428	0.3548	18.6644	N	08/2023	Incumbent
+11-1011.00	2.D.4.a	Job-Related Professional Certification	IM	n/a	3.01	28	0.2773	2.4454	3.5834	N	08/2023	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	1	2.31	20	2.4522	0.2417	18.7147	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	2	30.58	20	15.8940	8.4203	67.8591	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	3	61.71	20	16.4615	27.2690	87.3819	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	4	2.31	20	2.4503	0.2421	18.6873	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	5	1.79	20	1.9866	0.1706	16.2590	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	6	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	7	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	8	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	9	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	10	1.31	20	1.3521	0.1473	10.6211	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	11	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	2.D.1	Required Level of Education	RL	12	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	2.D.4.a	Job-Related Professional Certification	IM	n/a	2.47	20	0.5063	1.4102	3.5297	N	08/2022	Incumbent

@@ -1,0 +1,9 @@
+O*NET-SOC Code	Element ID	Element Name	Scale ID	Data Value	N	Standard Error	Lower CI Bound	Upper CI Bound	Recommend Suppress	Not Relevant	Date	Domain Source
+11-1011.00	2.A.1.a	Reading Comprehension	IM	4.12	8	0.1250	3.8800	4.3700	N	n/a	08/2023	Analyst
+11-1011.00	2.A.1.a	Reading Comprehension	LV	4.62	8	0.1830	4.2664	4.9836	N	N	08/2023	Analyst
+11-1011.00	2.A.1.b	Active Listening	IM	4.00	8	0.0000	4.0000	4.0000	N	n/a	08/2023	Analyst
+11-1011.00	2.A.1.b	Active Listening	LV	4.75	8	0.1637	4.4292	5.0708	N	N	08/2023	Analyst
+47-2111.00	2.A.1.a	Reading Comprehension	IM	3.12	8	0.1250	2.8800	3.3700	N	n/a	08/2022	Analyst
+47-2111.00	2.A.1.a	Reading Comprehension	LV	3.25	8	0.1637	2.9292	3.5708	N	N	08/2022	Analyst
+47-2111.00	2.A.1.b	Active Listening	IM	3.38	8	0.1830	3.0164	3.7336	N	n/a	08/2022	Analyst
+47-2111.00	2.A.1.b	Active Listening	LV	3.12	8	0.1250	2.8800	3.3700	N	N	08/2022	Analyst

@@ -1,0 +1,9 @@
+O*NET-SOC Code	Element ID	Element Name	Scale ID	Category	Data Value	N	Standard Error	Lower CI Bound	Upper CI Bound	Recommend Suppress	Date	Domain Source
+11-1011.00	3.A.1	Related Work Experience	RW	1	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	3.A.1	Related Work Experience	RW	2	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	3.A.1	Related Work Experience	RW	3	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+11-1011.00	3.A.1	Related Work Experience	RW	4	0.00	28	0.0000	n/a	n/a	N	08/2023	Incumbent
+47-2111.00	3.A.1	Related Work Experience	RW	1	22.19	20	13.9365	5.0011	60.7015	N	08/2022	Incumbent
+47-2111.00	3.A.1	Related Work Experience	RW	2	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	3.A.1	Related Work Experience	RW	3	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent
+47-2111.00	3.A.1	Related Work Experience	RW	4	0.00	20	0.0000	n/a	n/a	N	08/2022	Incumbent

@@ -1,5 +1,5 @@
 import type { RedactionCategory, RedactionResult } from "@/types/evidence";
-import { IN_CITIES, IN_STATES_AND_UTS } from "./gazetteer";
+import { BD_CITIES, IN_CITIES, IN_STATE_CODES, IN_STATES_AND_UTS } from "./gazetteer";
 
 // Contact-detail minimization (architecture §6.2). This is MINIMIZATION, not anonymization: names, employers
 // and narrative details remain, and the output is still personal data. Counts only — removed content is never kept.
@@ -245,6 +245,22 @@ const GAZETTEER_NAMES = [...new Set([...IN_STATES_AND_UTS, ...IN_CITIES])]
   .join("|");
 /** "<gazetteer place>[,] <PIN 1xxxxx–8xxxxx>[, India]" at line end: strong regardless of other numbers on the line. */
 const IN_GAZETTEER_PIN = new RegExp(`(?<!\\p{L})(?:${GAZETTEER_NAMES})\\s*[,-]?\\s*[1-8]\\d{5}(?:\\s*,\\s*India)?\\s*\\.?\\s*$`, "iu");
+/** "…, UP 261001": a 2-letter Indian state/UT code (case-sensitive) before a PIN at line end, on a comma-separated line. */
+const IN_STATE_CODE_PIN = new RegExp(`,\\s*(?:${IN_STATE_CODES.join("|")})\\s*[,-]?\\s*[1-8]\\d{5}(?:\\s*,\\s*India)?\\s*\\.?\\s*$`);
+
+const BD_NAMES = [...BD_CITIES].sort((a, b) => b.length - a.length).map((n) => escapeRe(n).replace(/ /g, "\\s+")).join("|");
+/**
+ * "<BD city>-1211" or "…, <BD city> 1000[, Bangladesh]" at line end. A comma-only form excludes 1950–2099 so
+ * "Team of 8, Dhaka 2019" stays an experience line; the dash and ", Bangladesh" forms accept any 4 digits.
+ */
+const BD_POST_DASH = new RegExp(`(?<!\\p{L})(?:${BD_NAMES})\\s*-\\s*\\d{4}(?:\\s*,\\s*Bangladesh)?\\s*\\.?\\s*$`, "iu");
+const BD_POST_COUNTRY = new RegExp(`(?<!\\p{L})(?:${BD_NAMES})\\s*,?\\s*\\d{4}\\s*,\\s*Bangladesh\\s*\\.?\\s*$`, "iu");
+const BD_POST_COMMA = new RegExp(`,.*(?<!\\p{L})(?:${BD_NAMES})\\s*,?\\s*(?!19[5-9]\\d|20\\d\\d)\\d{4}\\s*\\.?\\s*$`, "iu");
+/** Residential halls: a "Hall:" label line, or "Room N, … Hall …". */
+const HALL_LABEL = /^\s*(?:residential\s+)?hall\s*:/i;
+const HALL_ROOM = /^\s*room\s*(?:no\.?\s*)?#?\s*\d+[A-Za-z]?\s*,.*\bhall\b/i;
+/** Dotted BD/IN rural labels before a capitalized place: "Vill. Charpara", "P.O. Kalihati", "Dist. Sitapur". */
+const DOTTED_LABEL = /\b(?:vill|dist|p\.\s?o)\.\s*(?=\p{Lu})/giu;
 
 function isCommaPlaceLine(line: string): boolean {
   const beforePin = line.replace(/[1-9]\d{5}\s*\.?\s*$/, "");
@@ -258,18 +274,20 @@ function isCommaPlaceLine(line: string): boolean {
 
 /** Postcode/city lines; an IN PIN without a comma counts only next to another address line (weak). */
 function postcodeStrength(line: string): "strong" | "weak" | null {
-  if (UK_POSTCODE.test(line) || US_ZIP.test(line) || IN_GAZETTEER_PIN.test(line)) return "strong";
+  if (UK_POSTCODE.test(line) || US_ZIP.test(line) || IN_GAZETTEER_PIN.test(line) || IN_STATE_CODE_PIN.test(line)) return "strong";
+  if (BD_POST_DASH.test(line) || BD_POST_COUNTRY.test(line) || BD_POST_COMMA.test(line)) return "strong";
   if (IN_PIN.test(line)) return IN_PIN_STRONG.test(line) || isCommaPlaceLine(line) ? "strong" : "weak";
   return null;
 }
 
 function isAddressLine(line: string): boolean {
   if (ADDRESS_LABEL.test(line) || UNIT_START.test(line) || postcodeStrength(line) === "strong") return true;
+  if (HALL_LABEL.test(line) || HALL_ROOM.test(line)) return true;
   const street = STREET_START.exec(line);
   if (street && /^\s*,/.test(line.slice(street[0].length))) return true;
   const parts = line.match(ADDRESS_PART) ?? [];
   if (parts.length >= 2 && /^\s*(?:house|road|rd|flat|apt|apartment|plot|holding)\b/i.test(line)) return true;
-  const bd = line.match(BD_LABEL) ?? [];
+  const bd = [...(line.match(BD_LABEL) ?? []), ...(line.match(DOTTED_LABEL) ?? [])];
   return bd.length >= 2 || (bd.length === 1 && /^\s*(?:vill|p\.\s?o|post\s+office|upazila|upozila|thana|dist|union)/i.test(line));
 }
 

@@ -43,7 +43,7 @@ Read these operational documents at the start of every session:
 
 ## 4. Implementation stack
 
-Node 24 LTS; Next.js 16.4.2 App Router (`proxy.ts`, not middleware) with pinned stable versions, TypeScript 6.0.3, Tailwind v4/shadcn/Lucide, React Flow/Recharts, PostgreSQL/Prisma 7.10.1 (`Unsupported("vector(768)")`, extensions in migration SQL)/pgvector/pg_trgm, guest sessions, in-memory parsing, AI SDK `ai@7.0.146` + `@ai-sdk/google@4.0.101` behind the `GEMINI_TIER` switch, gemini-embedding-001 (768-d, manual L2 normalization), a deterministic local extraction engine, Vitest/Playwright and offline TypeScript seed scripts.
+Node 24 LTS; Next.js 16.4.6 App Router (`proxy.ts`, not middleware) with pinned stable versions, TypeScript 6.0.3, Tailwind v4/shadcn/Lucide, React Flow/Recharts, PostgreSQL/Prisma 7.10.1 (`Unsupported("vector(768)")`, extensions in migration SQL)/pgvector/pg_trgm, guest sessions, in-memory parsing, AI SDK `ai@7.0.146` + `@ai-sdk/google@4.0.101` behind the `GEMINI_TIER` switch, gemini-embedding-001 (768-d, manual L2 normalization), a deterministic local extraction engine, Vitest/Playwright and offline TypeScript seed scripts.
 
 The architecture intentionally does **not** require Clerk, blobs, Redis, Inngest, a runtime import worker or Common Crawl ingestion. Adding them is an architecture decision, not an instruction to fill an allegedly missing folder. Verify current provider limits, model availability and source counts in U00/U06.
 

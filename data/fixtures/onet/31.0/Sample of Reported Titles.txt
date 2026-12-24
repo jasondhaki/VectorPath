@@ -1,0 +1,5 @@
+O*NET-SOC Code	Reported Job Title	Shown in My Next Move
+11-1011.00	CEO (Chief Executive Officer)	Y
+11-1011.00	Chief Diversity Officer (CDO)	N
+47-2111.00	Control Electrician	N
+47-2111.00	Electrical Journey Person	N

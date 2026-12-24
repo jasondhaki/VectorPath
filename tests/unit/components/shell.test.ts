@@ -12,7 +12,14 @@ const item = (over: Partial<NavItem>): NavItem => ({ key: "x", label: "X", icon:
 
 describe("nav items", () => {
   it("unbuilt items never resolve to a link", () => {
-    for (const i of NAV_ITEMS) expect(resolveHref(i, { profileId: "p1", country: "GB" })).toBeNull();
+    const ctx = { profileId: "p1", country: "GB" };
+    expect(resolveHref(item({ path: "/methodology" }), ctx)).toBeNull();
+    for (const i of NAV_ITEMS) expect(resolveHref({ ...i, built: false }, ctx)).toBeNull();
+  });
+
+  it("every destination resolves for an active profile, and only public ones without it", () => {
+    for (const i of NAV_ITEMS) expect(resolveHref(i, { profileId: "p1", country: "GB" })).toMatch(/^\/(p\/p1|market\/GB|methodology)/);
+    expect(NAV_ITEMS.filter((i) => resolveHref(i, { profileId: null, country: null })).map((i) => i.key)).toEqual(["methodology"]);
   });
 
   it("built items substitute params and need the context they reference", () => {
@@ -46,7 +53,7 @@ describe("AppShell markup", () => {
 
   it("renders unavailable destinations as non-links with an accessible reason", () => {
     expect(html).not.toMatch(/href="\/p\//);
-    expect(html).not.toContain('href="/methodology"');
+    expect(html).toContain('href="/methodology"'); // public, so it needs no profile
     expect(html).toContain("(not available yet)");
     expect(html).not.toContain("aria-disabled");
     expect(html).not.toMatch(/title="[^"]*not available yet/); // one announcement, not two

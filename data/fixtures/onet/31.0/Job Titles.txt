@@ -1,0 +1,9 @@
+O*NET-SOC Code	Job Title	Short Title	Source(s)
+11-1011.00	Aeronautics Commission Director	n/a	08
+11-1011.00	Agency Owner	n/a	10
+11-1011.00	Agricultural Services Director	n/a	08
+11-1011.00	Arts and Humanities Council Director	n/a	08
+47-2111.00	Airport Electrician	n/a	04,07,08
+47-2111.00	Antenna Installer	n/a	04,07
+47-2111.00	Antenna Rigger	n/a	04,07
+47-2111.00	Commercial Electrician	n/a	10

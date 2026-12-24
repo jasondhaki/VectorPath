@@ -349,7 +349,7 @@ The project owner confirmed VectorPath is a **non-commercial buildfest demonstra
 
 - Database: local Docker PostgreSQL with pgvector for development and tests; Neon Free (aws-ap-southeast-1) for deployment. Seeded vectors plus indexes stay **≤150 MB**, using a curated canonical O*NET 31.0 occupation/skill set, measured by npm run db:size.
 - Prisma 7.10.1 exactly. Extensions are created in migration SQL (CREATE EXTENSION IF NOT EXISTS vector / pg_trgm), not the deprecated postgresqlExtensions preview. Vector columns are Unsupported("vector(768)"), queried only through parameterized raw SQL/TypedSQL in [`lib/db/vector.ts`](lib/db/vector.ts). [`prisma.config.ts`](prisma.config.ts) loads environment explicitly with dotenv (.env.local).
-- Next.js 16.4.2 uses [`proxy.ts`](proxy.ts) (exported proxy, Node runtime) for headers only; every server action and route handler still verifies session/access itself. npm run lint is standalone because next build no longer lints.
+- Next.js 16.4.6 uses [`proxy.ts`](proxy.ts) (exported proxy, Node runtime) for headers only; every server action and route handler still verifies session/access itself. npm run lint is standalone because next build no longer lints.
 - Hosting: Vercel Hobby, region sin1, non-commercial confirmed.
 - Uploads: 4,000,000-byte cap, parsed **in memory** only. The owner allowed in-memory or ephemeral /tmp; in-memory is chosen because it satisfies the no-stored-file rule without disk residue. No blob storage.
 - Jobs: work remains bounded within the request (§6.2), with status in the AnalysisRun table. No Inngest, Redis or paid queue. In-process work after a serverless response is not relied on.

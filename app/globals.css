@@ -110,6 +110,19 @@
     outline-offset: 2px;
   }
 
+  /* The one orchestrated motion: route lines are revealed once, left to right. */
+  .route-draw {
+    animation: route-draw 1.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+  @keyframes route-draw {
+    from {
+      clip-path: inset(0 100% 0 0) view-box;
+    }
+    to {
+      clip-path: inset(0 0 0 0) view-box;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -1,9 +1,9 @@
-import { test, expect, expectNoHorizontalOverflow, must, runAxe } from "./fixtures";
+import { test, expect, expectNoHorizontalOverflow, must, runAxe, PERSONA } from "./fixtures";
 
 // 375 px only (project w375): bottom bar + modal menu dialog.
 
 test("bottom bar is shown, rail is hidden and the bar never covers main content", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   const bar = page.locator("nav[aria-label='Main']").filter({ has: page.locator("ul") }).last();
   await expect(bar).toBeVisible();
   await expect(page.locator("aside")).toBeHidden();
@@ -23,7 +23,7 @@ test("bottom bar is shown, rail is hidden and the bar never covers main content"
 });
 
 test("menu dialog: modal, named, focus stays inside, Esc closes and focus returns to Menu", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   const menu = page.getByRole("button", { name: "Menu" });
   await menu.click();
   const dialog = page.getByRole("dialog", { name: "More" });
@@ -49,7 +49,7 @@ test("menu dialog: modal, named, focus stays inside, Esc closes and focus return
 });
 
 test("menu dialog: Close button closes and focus returns to Menu", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   const menu = page.getByRole("button", { name: "Menu" });
   await menu.click();
   await page.getByRole("button", { name: "Close menu" }).click();
@@ -58,7 +58,7 @@ test("menu dialog: Close button closes and focus returns to Menu", async ({ page
 });
 
 test("menu dialog: backdrop click closes and focus returns to Menu", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   const menu = page.getByRole("button", { name: "Menu" });
   await menu.click();
   const dialog = page.getByRole("dialog", { name: "More" });
@@ -70,7 +70,7 @@ test("menu dialog: backdrop click closes and focus returns to Menu", async ({ pa
 });
 
 test("axe WCAG A/AA has no violations with the menu open", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("dialog", { name: "More" })).toBeVisible();
   expect(await runAxe(page)).toEqual([]);

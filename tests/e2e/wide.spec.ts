@@ -1,7 +1,7 @@
-import { test, expect, must, runAxeFull } from "./fixtures";
+import { test, expect, must, runAxeFull, PERSONA } from "./fixtures";
 
 test("axe harness self-check: an injected low-contrast element is reported", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(PERSONA);
   await page.waitForLoadState("networkidle"); // inject after hydration, or React discards the probe
   await page.evaluate(() => {
     const p = document.createElement("p");
@@ -18,11 +18,14 @@ test("axe harness self-check: an injected low-contrast element is reported", asy
 
 // 1440 px only (project w1440): full 240 px sidebar with visible labels and legend.
 
-test("sidebar is 240 px with visible labels and the unavailable legend", async ({ page }) => {
-  await page.goto("/");
+test("sidebar is 240 px with visible labels, links and the current page marked", async ({ page }) => {
+  await page.goto(PERSONA);
   const aside = page.locator("aside");
   expect(Math.round(must(await aside.boundingBox(), "aside box").width)).toBe(240);
-  await expect(aside.getByText("Dimmed items are not available yet.")).toBeVisible();
+  // Every destination exists, so nothing is dimmed and no legend is shown.
+  await expect(aside.getByText(/^Dimmed items/)).toHaveCount(0);
+  await expect(aside.locator("nav li a")).toHaveCount(7);
+  await expect(aside.locator("nav a[aria-current='page']")).toHaveAttribute("href", PERSONA);
   const firstLabel = aside.locator("nav li").first().locator("span").nth(0);
   await expect(firstLabel).toBeVisible();
   // Hover tooltips are hidden at xl, where labels are visible.

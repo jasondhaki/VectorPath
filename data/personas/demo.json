@@ -1,0 +1,257 @@
+{
+  "status": "draft: awaiting project-owner approval (tracker Q09). All four people are fictional.",
+  "personas": [
+    {
+      "id": "technician-chattogram",
+      "kind": "demo",
+      "name": "Kamal",
+      "headline": "Gas-plant maintenance technician, eight years",
+      "country": "BD",
+      "weeklyHours": 8,
+      "roles": [
+        {
+          "soc": "49-9041.00",
+          "years": 8
+        }
+      ],
+      "skills": [
+        {
+          "id": "onet:2.C.8.a",
+          "level": 3,
+          "source": "cv",
+          "quote": "Led permit-to-work and gas-leak drills for a crew of nine."
+        },
+        {
+          "id": "onet:2.C.4.b",
+          "level": 2,
+          "source": "cv",
+          "quote": "Diploma in Power Engineering, with thermodynamics and applied physics."
+        },
+        {
+          "id": "onet-sw:microsoft-excel",
+          "level": 2,
+          "source": "cv",
+          "quote": "Keep the pump vibration log and spares list in Microsoft Excel."
+        }
+      ],
+      "removed": [],
+      "preferences": {
+        "minZone": 3,
+        "fields": [
+          "17",
+          "47",
+          "49",
+          "51"
+        ],
+        "reuseSkills": true,
+        "greenOnly": false
+      }
+    },
+    {
+      "id": "student-dhaka",
+      "kind": "demo",
+      "name": "Nusrat",
+      "headline": "Final-year computer science student, no full-time history",
+      "country": "BD",
+      "weeklyHours": 12,
+      "roles": [],
+      "skills": [
+        {
+          "id": "onet-sw:python",
+          "level": 3,
+          "source": "cv",
+          "quote": "Built a bus-delay predictor in Python with 14 months of route data."
+        },
+        {
+          "id": "onet-sw:structured-query-language-sql",
+          "level": 3,
+          "source": "cv",
+          "quote": "Designed the SQL schema for a campus library app."
+        },
+        {
+          "id": "onet-sw:javascript",
+          "level": 3,
+          "source": "cv",
+          "quote": "Wrote the library app front end in JavaScript and React."
+        },
+        {
+          "id": "onet-sw:git",
+          "level": 2,
+          "source": "cv",
+          "quote": "Used Git for every team project since second year."
+        },
+        {
+          "id": "onet:2.B.3.e",
+          "level": 3,
+          "source": "cv",
+          "quote": "Teaching assistant for the introductory programming lab."
+        },
+        {
+          "id": "onet:2.C.3.a",
+          "level": 3,
+          "source": "cv",
+          "quote": "BSc in Computer Science and Engineering, final year."
+        },
+        {
+          "id": "onet:2.C.4.a",
+          "level": 3,
+          "source": "cv",
+          "quote": "Coursework: linear algebra, probability, discrete mathematics."
+        },
+        {
+          "id": "onet:2.C.7.a",
+          "level": 3,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.A.1.a",
+          "level": 3,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.A.1.b",
+          "level": 2,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.A.1.d",
+          "level": 2,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.A.1.c",
+          "level": 2,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.A.2.a",
+          "level": 3,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.A.2.b",
+          "level": 3,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.B.2.i",
+          "level": 2,
+          "source": "manual"
+        },
+        {
+          "id": "onet:2.B.5.a",
+          "level": 2,
+          "source": "manual"
+        }
+      ],
+      "removed": [],
+      "preferences": {
+        "minZone": 4,
+        "fields": [
+          "15",
+          "17"
+        ],
+        "reuseSkills": true,
+        "greenOnly": false
+      }
+    },
+    {
+      "id": "teacher-manchester",
+      "kind": "demo",
+      "name": "Helen",
+      "headline": "Secondary-school chemistry teacher, six years",
+      "country": "GB",
+      "weeklyHours": 6,
+      "roles": [
+        {
+          "soc": "25-2031.00",
+          "years": 6
+        }
+      ],
+      "skills": [
+        {
+          "id": "onet:2.C.4.c",
+          "level": 4,
+          "source": "cv",
+          "quote": "MChem Chemistry; teach GCSE and A-level chemistry."
+        },
+        {
+          "id": "onet:2.C.4.a",
+          "level": 3,
+          "source": "cv",
+          "quote": "Cover lower-school mathematics when the department is short."
+        },
+        {
+          "id": "onet:2.C.4.d",
+          "level": 2,
+          "source": "cv",
+          "quote": "Teach combined science, including the biology units."
+        },
+        {
+          "id": "onet-sw:microsoft-excel",
+          "level": 3,
+          "source": "cv",
+          "quote": "Run the department's assessment tracker in Microsoft Excel."
+        },
+        {
+          "id": "onet-sw:microsoft-powerpoint",
+          "level": 3,
+          "source": "cv",
+          "quote": "Publish lesson decks in Microsoft PowerPoint for three schools."
+        }
+      ],
+      "removed": [],
+      "preferences": {
+        "minZone": 4,
+        "fields": [
+          "11",
+          "13",
+          "17",
+          "19"
+        ],
+        "reuseSkills": true,
+        "greenOnly": false
+      }
+    },
+    {
+      "id": "retail-bengaluru",
+      "kind": "demo",
+      "name": "Arjun",
+      "headline": "Retail floor supervisor, five years",
+      "country": "IN",
+      "weeklyHours": 8,
+      "roles": [
+        {
+          "soc": "41-1011.00",
+          "years": 5
+        }
+      ],
+      "skills": [
+        {
+          "id": "onet-sw:microsoft-excel",
+          "level": 3,
+          "source": "cv",
+          "quote": "Plan weekly stock orders in Microsoft Excel for 1,200 product lines."
+        },
+        {
+          "id": "onet:2.C.4.a",
+          "level": 2,
+          "source": "cv",
+          "quote": "Forecast festive demand from three years of sales figures."
+        }
+      ],
+      "removed": [],
+      "preferences": {
+        "minZone": 3,
+        "fields": [
+          "11",
+          "13",
+          "15",
+          "43"
+        ],
+        "reuseSkills": true,
+        "greenOnly": false
+      }
+    }
+  ]
+}

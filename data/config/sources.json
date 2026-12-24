@@ -1,0 +1,623 @@
+{
+  "onet": {
+    "source": "onet",
+    "version": "31.0",
+    "release": "August 2026",
+    "downloadUrl": "https://www.onetcenter.org/dl_files/database/db_31_0_text.zip",
+    "dictionaryUrl": "https://www.onetcenter.org/dictionary/31.0/text/",
+    "licenseId": "CC-BY-4.0",
+    "licenseUrl": "https://www.onetcenter.org/license_db.html",
+    "licenseCheckedAt": "2026-10-21",
+    "attribution": "This page includes information derived and modified from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+    "useDecision": "verified CC BY 4.0 (license_db.html, checked 2026-10-21): copy/adapt with credit, license link and modification notice; full bulk download offered by the publisher",
+    "fetchedAt": "2026-10-21T09:59:20.690Z",
+    "archive": {
+      "file": "db_31_0_text.zip",
+      "bytes": 13183034,
+      "sha256": "6883548adf5fde64cf6f801b35d15519c9225f2732c3cab0e281c652d16b23a9"
+    },
+    "scales": [
+      {
+        "id": "AO",
+        "name": "Automation",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "CF",
+        "name": "Frequency",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "CN",
+        "name": "Amount of Contact",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "CT",
+        "name": "Context",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "id": "CTP",
+        "name": "Context (Categories 1-3)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "CX",
+        "name": "Context",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "CXP",
+        "name": "Context (Categories 1-5)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "DR",
+        "name": "Distinctiveness Rank",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "id": "DS",
+        "name": "Summary Display Rank",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "EX",
+        "name": "Extent",
+        "min": 1,
+        "max": 7
+      },
+      {
+        "id": "FM",
+        "name": "Amount of Freedom",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "FT",
+        "name": "Frequency of Task (Categories 1-7)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "HW",
+        "name": "Hours Per Week",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "id": "IH",
+        "name": "Occupational Interest High-Point",
+        "min": 0,
+        "max": 6
+      },
+      {
+        "id": "IJ",
+        "name": "Importance",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "IM",
+        "name": "Importance",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "IP",
+        "name": "Impact of Decisions",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "LC",
+        "name": "Level of Competition",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "LV",
+        "name": "Level",
+        "min": 0,
+        "max": 7
+      },
+      {
+        "id": "OI",
+        "name": "Occupational Interests",
+        "min": 1,
+        "max": 7
+      },
+      {
+        "id": "OJ",
+        "name": "On-The-Job Training (Categories 1-9)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "PT",
+        "name": "On-Site Or In-Plant Training (Categories 1-9)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "PX",
+        "name": "Proximity",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "RE",
+        "name": "Responsibility",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "RL",
+        "name": "Required Level Of Education (Categories 1-12)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "RQ",
+        "name": "Required Level Of Education (Categories 1-12)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "RT",
+        "name": "Relevance of Task",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "RW",
+        "name": "Related Work Experience (Categories 1-11)",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "SR",
+        "name": "How Serious",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "TI",
+        "name": "% Time",
+        "min": 1,
+        "max": 5
+      },
+      {
+        "id": "VH",
+        "name": "Work Value High-Point",
+        "min": 1,
+        "max": 6
+      },
+      {
+        "id": "WI",
+        "name": "Work Styles Impact",
+        "min": -3,
+        "max": 3
+      },
+      {
+        "id": "WS",
+        "name": "Work Schedule",
+        "min": 1,
+        "max": 3
+      }
+    ],
+    "jobZones": [
+      {
+        "zone": 2,
+        "name": "Job Zone 1-2: Very Little to Some Preparation Needed"
+      },
+      {
+        "zone": 3,
+        "name": "Job Zone Three: Medium Preparation Needed"
+      },
+      {
+        "zone": 4,
+        "name": "Job Zone Four: Considerable Preparation Needed"
+      },
+      {
+        "zone": 5,
+        "name": "Job Zone Five: Extensive Preparation Needed"
+      }
+    ],
+    "files": {
+      "Abilities to Work Activities.txt": {
+        "sha256": "4dba1398587d0163b36a4c9259d59d90e35ae2d508da0e30f4f31ed0a4d98be7",
+        "rows": 381,
+        "imported": false
+      },
+      "Abilities to Work Context.txt": {
+        "sha256": "e65752c30091b8a8b8590ce439ec8e97c006f9f3d29b74c39fc6d2d3468e341f",
+        "rows": 139,
+        "imported": false
+      },
+      "Abilities.txt": {
+        "sha256": "c80469ecc7d303b821068628ddd937afab8d726b0bf632bee05aca7c5356fc61",
+        "rows": 94640,
+        "imported": false
+      },
+      "Career Interest Type Keywords.txt": {
+        "sha256": "5a52434b5ff428e96e7b698ecde04fbfe6d655cabff17d9905046e9f65e09a4e",
+        "rows": 75,
+        "imported": false
+      },
+      "Career Interest Types.txt": {
+        "sha256": "6d9a78bc145c7813e1f59a4fc9e30008f806d416673f9bea132b204c7c79939a",
+        "rows": 8307,
+        "imported": true
+      },
+      "Content Model Reference.txt": {
+        "sha256": "f7105e22c282736566a2d4e31859b688a5781d309c1569a0b06aea15b4fcd86e",
+        "rows": 3006,
+        "imported": true
+      },
+      "Education Categories.txt": {
+        "sha256": "fffe7914af188a509c879496230607ac053d6119aeb91a4729ab6a83ca9b4f8d",
+        "rows": 24,
+        "imported": true
+      },
+      "Education.txt": {
+        "sha256": "cd4469484b162ea36e8fe3f83e3de0638878349421cc4d71b828de3ebe06784c",
+        "rows": 11495,
+        "imported": true
+      },
+      "Emerging Tasks.txt": {
+        "sha256": "38fc260bf64ad3b83860435c009f390b49ee2af8819fa7cabd401de956d2ec95",
+        "rows": 338,
+        "imported": true
+      },
+      "Essential Skills to Work Activities.txt": {
+        "sha256": "2e7971cc98af2cb53927359255b5116c8f95bf6c36158e5d59a6390f048d9f9d",
+        "rows": 110,
+        "imported": false
+      },
+      "Essential Skills to Work Context.txt": {
+        "sha256": "6d1344c9fa7ccc6d610e9d91805bbaea0144c91c0e7f9af02b0af58b7fb13778",
+        "rows": 39,
+        "imported": false
+      },
+      "Essential Skills.txt": {
+        "sha256": "91ef60f7e43231136d08e8234f1624883a0ee7b951510d11851c693a2f8edea9",
+        "rows": 18200,
+        "imported": true
+      },
+      "GWAs to IWAs to DWAs.txt": {
+        "sha256": "46c7ac496ba796a2f51b5519c8c4821cc82660d87d8b940df6cbfa15860ba55d",
+        "rows": 2087,
+        "imported": false
+      },
+      "GWAs to IWAs.txt": {
+        "sha256": "3949054fdcb904fa3cfc5af9f4ebc52b39b30f0e6417c49a205ebaf857dcadee",
+        "rows": 332,
+        "imported": false
+      },
+      "Interests Illustrative Activities.txt": {
+        "sha256": "b3e3b01969d207abddf32256dc537c0baa6de2f004a4d5bde86ef4ec552cadd9",
+        "rows": 188,
+        "imported": false
+      },
+      "Interests Illustrative Occupations.txt": {
+        "sha256": "3747ae589dc505c4bef0819071710ec9173744575cc1767d52760976314e1096",
+        "rows": 186,
+        "imported": false
+      },
+      "Job Titles.txt": {
+        "sha256": "95e4b2ca0be4b37d0dcf79588c5c039500cd6ffbf1b0bb5e85b02cdb53c8b1b8",
+        "rows": 54269,
+        "imported": true
+      },
+      "Job Zone Reference.txt": {
+        "sha256": "c2b8d5e13d4fc681518197175e9274946bf5653895e388ee38c1803295f39ff5",
+        "rows": 4,
+        "imported": true
+      },
+      "Job Zones.txt": {
+        "sha256": "1112ff4c077817fe650b28c65bfe30cc1436b92f96e7922fc903f05da83bc216",
+        "rows": 923,
+        "imported": true
+      },
+      "Knowledge.txt": {
+        "sha256": "8a1ae01ed9c54de80a9049a635b43668c7f8b67cf7dbd2b349d795e6c6a7d624",
+        "rows": 60060,
+        "imported": true
+      },
+      "Level Scale Anchors.txt": {
+        "sha256": "9573bd068ee003ea402fd6f7342b58a4f69ae94732bbb1f272efbd954cb0dee4",
+        "rows": 483,
+        "imported": false
+      },
+      "Occupation Data.txt": {
+        "sha256": "63e6029d3d30ff5c7cf39b5304a733b77a409e01c65ae7095fe92f6d18d74a66",
+        "rows": 1016,
+        "imported": true
+      },
+      "Occupation Level Metadata.txt": {
+        "sha256": "13c565a4ced65cbe2b8e9b82a6d1fb1537960bedbef73e354a740a588552a28c",
+        "rows": 32280,
+        "imported": false
+      },
+      "Read Me.txt": {
+        "sha256": "e28694f2abd45b983b13e8155e2c4fab784bd6bab4e013ad53627d22746abb2e",
+        "rows": 10,
+        "imported": false
+      },
+      "Related Occupations.txt": {
+        "sha256": "af539f6f01a36e9514a0dd13cbe125df8cca1114c690505342837f338621906c",
+        "rows": 18460,
+        "imported": true
+      },
+      "Sample of Reported Titles.txt": {
+        "sha256": "f012e8d5add676958a09c017eb53724b90429b34a4a75fba158bfb76361db4ff",
+        "rows": 8189,
+        "imported": true
+      },
+      "Scales Reference.txt": {
+        "sha256": "eb593e6d4c20c16d430337d3b1dead8ecea4927364fd81de51393a1ba9efe309",
+        "rows": 33,
+        "imported": true
+      },
+      "Software Skills.txt": {
+        "sha256": "3fd63fb00251af89bf55eb1d24986e654ff61d0e5214fc238fbb56da7b4c4f4c",
+        "rows": 31821,
+        "imported": false
+      },
+      "Specific Interest Areas to Career Interest Types.txt": {
+        "sha256": "b0c1770e16647952ddc25faefc2cd40df86d528f55f04a725e485a4027a0ce18",
+        "rows": 53,
+        "imported": false
+      },
+      "Specific Interest Areas.txt": {
+        "sha256": "4cc0852004d4cb52e8e118a327c53d20b6a8af96455614f1c0634bc789fef6c6",
+        "rows": 73062,
+        "imported": false
+      },
+      "Survey Booklet Locations.txt": {
+        "sha256": "a34d57dfeb061251b8f9321605807e4019715002959a662d33a51903e761b221",
+        "rows": 211,
+        "imported": false
+      },
+      "Task Categories.txt": {
+        "sha256": "809617e3686a71d00357b957ce6238e3b542a008d6f61b1a724b27e7be091aca",
+        "rows": 7,
+        "imported": false
+      },
+      "Task Ratings.txt": {
+        "sha256": "e99c990ca2e1df159a10860f278bfdea583a0be0b3293a6ee8c6f72fdf2dd306",
+        "rows": 165780,
+        "imported": false
+      },
+      "Task Statements.txt": {
+        "sha256": "aee1788c7ce2ebf19c1700bc4a1d7aa69a59965736d56a521945256df3f68d08",
+        "rows": 18838,
+        "imported": true
+      },
+      "Tasks to DWAs.txt": {
+        "sha256": "8667a918008973103390072da720a09db02812faf93610df659f653750e2769d",
+        "rows": 24087,
+        "imported": false
+      },
+      "Training and Experience Categories.txt": {
+        "sha256": "74c3796df9f531a58860c3727591194b5cfe46c8bbc1b5d8102b9b3c452dd759",
+        "rows": 29,
+        "imported": true
+      },
+      "Training and Experience.txt": {
+        "sha256": "a1a0815dbaeff49165b42436448b3dc062282f83345c86a1c0e89c20865bab57",
+        "rows": 26812,
+        "imported": true
+      },
+      "Transferable Skills to Work Activities.txt": {
+        "sha256": "899412fddce5899cde948d394e43cab5ac14c69f83faad35135609a1a184b136",
+        "rows": 122,
+        "imported": false
+      },
+      "Transferable Skills to Work Context.txt": {
+        "sha256": "bb8c4adce1800759c8c254ba7c156a90d01a85615986760b3ed449956ca03e34",
+        "rows": 57,
+        "imported": false
+      },
+      "Transferable Skills.txt": {
+        "sha256": "7bb190ea7e58192ebd024a6775684b1d3b0216f45194669f0bf5854b2fac6596",
+        "rows": 45500,
+        "imported": true
+      },
+      "Work Activities.txt": {
+        "sha256": "7e308154c3d138b19f4b74956c6f5f20037abc2d441355ae13e1f6070a12ff7f",
+        "rows": 74702,
+        "imported": false
+      },
+      "Work Context Categories.txt": {
+        "sha256": "c10536131f81056d81acf44db1c6f3efb19c09a44420a805f36020db7d1489db",
+        "rows": 281,
+        "imported": false
+      },
+      "Work Context.txt": {
+        "sha256": "349a1c21dea7a7ebf77c94c1a5e4824ae0e4b13b2ca8cd9472d012fb63653127",
+        "rows": 305389,
+        "imported": true
+      },
+      "Work Styles to Work Activities.txt": {
+        "sha256": "713055a5584f34a8750f820cc18575baf98748d0150ab01da658f46a9163da62",
+        "rows": 303,
+        "imported": false
+      },
+      "Work Styles to Work Context.txt": {
+        "sha256": "710795576e53334d1e9cea7b8d44d8d63ab6e0a28a344a774ee83ac5022761f8",
+        "rows": 266,
+        "imported": false
+      },
+      "Work Styles.txt": {
+        "sha256": "c6ce3c72bf0e4849b807b31cb263b832b25cca78b529c003f68271e6ba9d10ac",
+        "rows": 37422,
+        "imported": false
+      }
+    },
+    "accounts": {
+      "occupations": {
+        "rows": 1016,
+        "imported": 1016,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "jobZones": {
+        "rows": 923,
+        "imported": 923,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "essential": {
+        "rows": 18200,
+        "imported": 18200,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 21,
+        "notRelevant": 298,
+        "duplicate": 0
+      },
+      "transferable": {
+        "rows": 45500,
+        "imported": 45500,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 136,
+        "notRelevant": 3217,
+        "duplicate": 0
+      },
+      "knowledge": {
+        "rows": 60060,
+        "imported": 60060,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 4947,
+        "notRelevant": 6082,
+        "duplicate": 0
+      },
+      "jobTitles": {
+        "rows": 54269,
+        "imported": 54267,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 2
+      },
+      "reportedTitles": {
+        "rows": 8189,
+        "imported": 0,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 8189
+      },
+      "tasks": {
+        "rows": 18838,
+        "imported": 18838,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "education": {
+        "rows": 11495,
+        "imported": 11495,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 480,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "training": {
+        "rows": 26812,
+        "imported": 26812,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 1099,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "workContext": {
+        "rows": 305389,
+        "imported": 305389,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 11491,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "interests": {
+        "rows": 8307,
+        "imported": 8307,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "related": {
+        "rows": 18460,
+        "imported": 18460,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 0
+      },
+      "emergingTasks": {
+        "rows": 338,
+        "imported": 338,
+        "unknownOccupation": 0,
+        "missingValue": 0,
+        "suppressed": 0,
+        "notRelevant": 0,
+        "duplicate": 0
+      }
+    },
+    "counts": {
+      "occupations": 1016,
+      "occupationsWithZone": 923,
+      "elements": 68,
+      "requirements": 61880,
+      "requirementsSuppressed": 5039,
+      "requirementsNotRelevant": 9597,
+      "requirementsMissingImportanceOrLevel": 0,
+      "titles": 59589,
+      "tasks": 18838,
+      "facts": 4804,
+      "factsByKind": {
+        "education": 901,
+        "emerging-tasks": 245,
+        "interests": 923,
+        "related-occupations": 923,
+        "training-experience": 901,
+        "work-context": 911
+      }
+    },
+    "notImported": {
+      "Abilities.txt, Work Activities.txt, Work Styles.txt": "not a locked RequirementCategory (types/scoring.ts); add with a contract change",
+      "Software Skills.txt": "software mapping is U09 (seed:map-software)",
+      "Specific Interest Areas.txt, Task Ratings.txt, Tasks to DWAs.txt, GWA/IWA/DWA files, crosswalk and metadata files": "not required by U06 acceptance"
+    }
+  }
+}

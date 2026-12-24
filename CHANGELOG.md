@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Public demo slice (branch `w02-demo-slice`)
+
+- New UI: landing page, four fictional demo profiles, skills, opportunities, role detail, learning plan, career paths, job comparison, market, methodology and privacy pages, plus a profile the visitor creates and can export or delete.
+- Matching runs in the browser on committed O*NET 31.0 and World Bank data. There is no database, account, upload or model call, and no CV text leaves the browser.
+- Added `seed:reference` and `seed:macro`; wired `seed:onet` to the U06 importer.
+- Next.js and eslint-config-next upgraded from 16.4.2 to 16.4.6, plus the `npm audit` fixes that need no major version change (D27).
+- Not included: PDF/DOCX upload, database sessions, live job ads, reviewed courses, the benchmark, outlook and advisor. No tracker unit is completed by this slice.
+
 ## 2026-10-21 — W01 (U02, U03, U14, U18)
 
 - QA PASS on the uncommitted integrated working tree (no commits; contract lock v1). Verified: U02 shell, tokens and states; U03 database and migrations; U14 versioned scoring domain (astra-v1 baseline, untuned); U18 redaction and evidence domain. Record: [docs/agents/qa/W01.md](docs/agents/qa/W01.md).

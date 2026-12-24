@@ -38,7 +38,6 @@ describe("phone minimization", () => {
     "GPA 3.75 out of 4.00",
     "Managed 1200 assets across 45 sites",
     "Joined 01.02.2020",
-    "Dhaka-1209",
   ])("keeps non-phone numbers: %s", (text) => {
     expect(redactContacts(text)).toEqual({ text, removed: [] });
   });
@@ -249,7 +248,6 @@ describe("QA defect fixes (BUG-W01-001 addresses, BUG-W01-002 labelled short pho
     "3 Main Street projects delivered",
     "Sold 150000",
     "Revenue grew to 250000",
-    "Dhaka-1209",
   ])("BUG-W01-001 keeps %j", (text) => {
     expect(redactContacts(text)).toEqual({ text, removed: [] });
   });
@@ -400,5 +398,50 @@ describe("QA probes (BUG-W01-001 round 2, gazetteer anchor)", () => {
   it("keeps experience lines next to an unrelated unit-like line", () => {
     const text = "Projects\nPlot 7 analysis in R for 2019 survey\nB-12 module\nBuilt 4 dashboards for Block C retail";
     expect(redactContacts(text).text).toBe(text);
+  });
+});
+
+// BUG-W01-004 and QA probes probe-r3.ts / probe-r3b.ts / probe-r3c.ts (same pass criteria as above).
+describe("BUG-W01-004 BD halls, dotted rural labels, state abbreviations (+ probe-r3*)", () => {
+  const mustRemove = [
+    "Room 214, Bijoy Ekattor Hall, Dhaka 1000", "Hall: Shahidullah Hall, University of Dhaka", "Room 4, Hall 2, BUET, Dhaka 1000",
+    "Village Rampur, Dist. Sitapur, UP 261001", "Vill. Charpara, P.O. Kalihati, Dist. Tangail",
+    "House 5, Road 2, Rajshahi 6000", "House 23, Road 7, Gulshan 1, Dhaka 1212", "Village Rampur, Dist: Sitapur",
+    "Vill: Charpara, P.O: Kalihati, Dist: Tangail",
+    "Flat 5A, Shanti Apartments, Andheri West, Mumbai 400058", "12/4 MG Road, Pune, Maharashtra 411001", "Qr No. 7, Type II, Bhilai 490001",
+    "45, 2nd Cross, Indiranagar, Bengaluru - 560038", "Near Gandhi Chowk, Ward 4, Patna 800001",
+    "Jane Example\n12, Park Street\nKolkata 700016", "Jane Example\nH.No. 8-2-293\nJubilee Hills, Hyderabad 500033",
+    "Flat 1, 9 High Street, Oxford OX1 4AA", "500 Market St Apt 3, San Francisco, CA 94105",
+    "C/O Ram Kumar, Lajpat Nagar, New Delhi 110024", "Jane Example\nShanti Apartments\nMumbai 400058",
+    "45, 2nd Cross, Gandhi Nagar, Tumakuru 572101", "Flat 3, Lake View Apartments, Kozhikode, Kerala 673001",
+    "H.No. 12, Civil Lines, Bareilly 243001", "12 Station Road, Cambridge CB1 2JW", "14 Church Lane, Little Snoring, Norfolk NR21 0AA",
+    "221 Oak Avenue, Boise, ID 83702", "Lalbagh, Dhaka-1211", "Mirpur 10, Dhaka 1216, Bangladesh",
+  ];
+  it.each(mustRemove)("removes %j", (s) => {
+    const o = redactContacts(s).text;
+    expect(o).not.toBe(s);
+    expect(residualDigits(o)).not.toMatch(/\d{3}/);
+  });
+  it("removes the labelled hall line entirely", () => {
+    expect(redactContacts("Hall: Shahidullah Hall, University of Dhaka").text).toBe("[address removed]");
+  });
+
+  const mustKeep = [
+    "Hall committee member, 2019", "Organised Room 214 workshop", "Hall of Fame inductee, 2020", "Room 4 lab assistant (2019)",
+    "Mumbai office revenue 400001 units", "Grew Pune sales to 411001 in FY22", "Hyderabad team handled 500034 tickets",
+    "Delhi region: 110085 customers onboarded", "Chennai, 600040 sq ft warehouse commissioned", "Kolkata plant output 700091 tonnes",
+    "Bengaluru, 2019 – 2021, Senior Engineer", "Noida, Sector 62 campus lead (2020)", "Gurugram, 2018 – 2020", "Mumbai, Pune and Nagpur rollouts (3 sites)",
+    "Led Hyderabad 500 hiring drive", "Managed Rs 400000 budget in Mumbai", "Ward 4 health survey, Patna (n=800)",
+    "Oxford University Press, 2017 – 2019", "Market Street analytics for 12 retail clients",
+    "Dhaka 2019 – 2021, Field Officer", "Served 1000 students in Dhaka", "UP 2019 elections field survey", "District coordinator, Dhaka",
+  ];
+  it.each(mustKeep)("keeps %j", (s) => {
+    expect(redactContacts(s).text).toBe(s);
+  });
+});
+
+describe("BD postcode fragment", () => {
+  it("treats a bare 'Dhaka-1209' as an address fragment (not a phone) — policy errs toward redaction", () => {
+    expect(redactContacts("Dhaka-1209")).toEqual({ text: "[address removed]", removed: [{ category: "address", count: 1 }] });
   });
 });

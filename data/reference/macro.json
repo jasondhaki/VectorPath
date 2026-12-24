@@ -1,0 +1,513 @@
+{
+ "recordedOn": "2026-12-24",
+ "license": "CC BY 4.0",
+ "wdiVintage": "2026-12-16",
+ "gepVintage": "2026-06-11",
+ "sectors": {
+  "agriculture": {
+   "BD": [
+    {
+     "year": 2020,
+     "growthPercent": 3.42094793156549
+    },
+    {
+     "year": 2021,
+     "growthPercent": 3.17457182173638
+    },
+    {
+     "year": 2022,
+     "growthPercent": 3.05395055358133
+    },
+    {
+     "year": 2023,
+     "growthPercent": 3.3714392206772
+    },
+    {
+     "year": 2024,
+     "growthPercent": 3.30390524152024
+    },
+    {
+     "year": 2025,
+     "growthPercent": 2.41921729878898
+    }
+   ],
+   "IN": [
+    {
+     "year": 2020,
+     "growthPercent": 4.00569391833636
+    },
+    {
+     "year": 2021,
+     "growthPercent": 4.6231556295693
+    },
+    {
+     "year": 2022,
+     "growthPercent": 6.00098618324819
+    },
+    {
+     "year": 2023,
+     "growthPercent": 2.69119289401978
+    },
+    {
+     "year": 2024,
+     "growthPercent": 4.14498293183844
+    },
+    {
+     "year": 2025,
+     "growthPercent": 3.27204343830074
+    }
+   ],
+   "GB": [
+    {
+     "year": 2020,
+     "growthPercent": -0.939564807210346
+    },
+    {
+     "year": 2021,
+     "growthPercent": 2.85128546409807
+    },
+    {
+     "year": 2022,
+     "growthPercent": 7.62794168459506
+    },
+    {
+     "year": 2023,
+     "growthPercent": -5.64869908201877
+    },
+    {
+     "year": 2024,
+     "growthPercent": 0.605411958883266
+    },
+    {
+     "year": 2025,
+     "growthPercent": 3.83647180277626
+    }
+   ],
+   "US": [
+    {
+     "year": 2020,
+     "growthPercent": 12.4664185990439
+    },
+    {
+     "year": 2021,
+     "growthPercent": -4.35481658849667
+    },
+    {
+     "year": 2022,
+     "growthPercent": -0.802074775269304
+    },
+    {
+     "year": 2023,
+     "growthPercent": 1.3072527234421
+    },
+    {
+     "year": 2024,
+     "growthPercent": 4.11489203395116
+    },
+    {
+     "year": 2025,
+     "growthPercent": null
+    }
+   ]
+  },
+  "industry": {
+   "BD": [
+    {
+     "year": 2020,
+     "growthPercent": 3.61107832119019
+    },
+    {
+     "year": 2021,
+     "growthPercent": 10.2871150198236
+    },
+    {
+     "year": 2022,
+     "growthPercent": 9.85566343595963
+    },
+    {
+     "year": 2023,
+     "growthPercent": 8.36735146205388
+    },
+    {
+     "year": 2024,
+     "growthPercent": 3.50618125673967
+    },
+    {
+     "year": 2025,
+     "growthPercent": 3.71084893909509
+    }
+   ],
+   "IN": [
+    {
+     "year": 2020,
+     "growthPercent": -0.439885549594095
+    },
+    {
+     "year": 2021,
+     "growthPercent": 12.2441236299531
+    },
+    {
+     "year": 2022,
+     "growthPercent": 2.56829351598277
+    },
+    {
+     "year": 2023,
+     "growthPercent": 9.72297740915924
+    },
+    {
+     "year": 2024,
+     "growthPercent": 8.51048129229652
+    },
+    {
+     "year": 2025,
+     "growthPercent": 7.60532977903618
+    }
+   ],
+   "GB": [
+    {
+     "year": 2020,
+     "growthPercent": -4.06426291052226
+    },
+    {
+     "year": 2021,
+     "growthPercent": 4.21095308247124
+    },
+    {
+     "year": 2022,
+     "growthPercent": -0.752462053528944
+    },
+    {
+     "year": 2023,
+     "growthPercent": -1.4491961892294
+    },
+    {
+     "year": 2024,
+     "growthPercent": -0.788185681213278
+    },
+    {
+     "year": 2025,
+     "growthPercent": 2.02006088537317
+    }
+   ],
+   "US": [
+    {
+     "year": 2020,
+     "growthPercent": -2.39864837300605
+    },
+    {
+     "year": 2021,
+     "growthPercent": 4.14701787256229
+    },
+    {
+     "year": 2022,
+     "growthPercent": -2.73945564664352
+    },
+    {
+     "year": 2023,
+     "growthPercent": 3.69143436111491
+    },
+    {
+     "year": 2024,
+     "growthPercent": 3.31912916483932
+    },
+    {
+     "year": 2025,
+     "growthPercent": null
+    }
+   ]
+  },
+  "manufacturing": {
+   "BD": [
+    {
+     "year": 2020,
+     "growthPercent": 1.68080103987648
+    },
+    {
+     "year": 2021,
+     "growthPercent": 11.5851387926299
+    },
+    {
+     "year": 2022,
+     "growthPercent": 11.4108277078889
+    },
+    {
+     "year": 2023,
+     "growthPercent": 8.89419397071937
+    },
+    {
+     "year": 2024,
+     "growthPercent": 3.15655796946676
+    },
+    {
+     "year": 2025,
+     "growthPercent": 5.82655401512828
+    }
+   ],
+   "IN": [
+    {
+     "year": 2020,
+     "growthPercent": 3.07361099351033
+    },
+    {
+     "year": 2021,
+     "growthPercent": 9.95521967174959
+    },
+    {
+     "year": 2022,
+     "growthPercent": -1.7256474345956
+    },
+    {
+     "year": 2023,
+     "growthPercent": 10.6703331312203
+    },
+    {
+     "year": 2024,
+     "growthPercent": 9.99170971639272
+    },
+    {
+     "year": 2025,
+     "growthPercent": 8.78627752287844
+    }
+   ],
+   "GB": [
+    {
+     "year": 2020,
+     "growthPercent": -0.824856287820964
+    },
+    {
+     "year": 2021,
+     "growthPercent": 5.36298130820974
+    },
+    {
+     "year": 2022,
+     "growthPercent": -2.58247765043703
+    },
+    {
+     "year": 2023,
+     "growthPercent": 1.8334304848775
+    },
+    {
+     "year": 2024,
+     "growthPercent": 0.584971074373058
+    },
+    {
+     "year": 2025,
+     "growthPercent": 3.27662918206848
+    }
+   ],
+   "US": [
+    {
+     "year": 2020,
+     "growthPercent": -3.78731257639717
+    },
+    {
+     "year": 2021,
+     "growthPercent": 7.35243193309995
+    },
+    {
+     "year": 2022,
+     "growthPercent": -0.893160724352299
+    },
+    {
+     "year": 2023,
+     "growthPercent": 0.468418069558467
+    },
+    {
+     "year": 2024,
+     "growthPercent": 2.99615632217352
+    },
+    {
+     "year": 2025,
+     "growthPercent": null
+    }
+   ]
+  },
+  "services": {
+   "BD": [
+    {
+     "year": 2020,
+     "growthPercent": 3.93286273769186
+    },
+    {
+     "year": 2021,
+     "growthPercent": 5.73218206872725
+    },
+    {
+     "year": 2022,
+     "growthPercent": 6.25665320244109
+    },
+    {
+     "year": 2023,
+     "growthPercent": 5.37124951717371
+    },
+    {
+     "year": 2024,
+     "growthPercent": 5.08929819977266
+    },
+    {
+     "year": 2025,
+     "growthPercent": 4.34728854873134
+    }
+   ],
+   "IN": [
+    {
+     "year": 2020,
+     "growthPercent": -8.35157298549055
+    },
+    {
+     "year": 2021,
+     "growthPercent": 9.17549916633733
+    },
+    {
+     "year": 2022,
+     "growthPercent": 10.9140399350827
+    },
+    {
+     "year": 2023,
+     "growthPercent": 8.00186820224475
+    },
+    {
+     "year": 2024,
+     "growthPercent": 7.49200661042593
+    },
+    {
+     "year": 2025,
+     "growthPercent": 9.71199438572717
+    }
+   ],
+   "GB": [
+    {
+     "year": 2020,
+     "growthPercent": -10.8501057189873
+    },
+    {
+     "year": 2021,
+     "growthPercent": 9.74530596401793
+    },
+    {
+     "year": 2022,
+     "growthPercent": 5.94424384723746
+    },
+    {
+     "year": 2023,
+     "growthPercent": 0.816634085052016
+    },
+    {
+     "year": 2024,
+     "growthPercent": 1.52247599599433
+    },
+    {
+     "year": 2025,
+     "growthPercent": 0.859267530761258
+    }
+   ],
+   "US": [
+    {
+     "year": 2020,
+     "growthPercent": -1.56782917829049
+    },
+    {
+     "year": 2021,
+     "growthPercent": 6.5621775983951
+    },
+    {
+     "year": 2022,
+     "growthPercent": 3.71742390820748
+    },
+    {
+     "year": 2023,
+     "growthPercent": 2.75373382304444
+    },
+    {
+     "year": 2024,
+     "growthPercent": 2.60695066683174
+    },
+    {
+     "year": 2025,
+     "growthPercent": null
+    }
+   ]
+  }
+ },
+ "forecast": {
+  "BD": [
+   {
+    "year": 2023,
+    "growthPercent": 5.8
+   },
+   {
+    "year": 2024,
+    "growthPercent": 4.2
+   },
+   {
+    "year": 2025,
+    "growthPercent": 3.5
+   },
+   {
+    "year": 2026,
+    "growthPercent": 3.8
+   },
+   {
+    "year": 2027,
+    "growthPercent": 4.6
+   },
+   {
+    "year": 2028,
+    "growthPercent": 5.5
+   }
+  ],
+  "IN": [
+   {
+    "year": 2023,
+    "growthPercent": 7.2
+   },
+   {
+    "year": 2024,
+    "growthPercent": 7.1
+   },
+   {
+    "year": 2025,
+    "growthPercent": 7.7
+   },
+   {
+    "year": 2026,
+    "growthPercent": 6.6
+   },
+   {
+    "year": 2027,
+    "growthPercent": 7.2
+   },
+   {
+    "year": 2028,
+    "growthPercent": 7
+   }
+  ],
+  "GB": [],
+  "US": [
+   {
+    "year": 2023,
+    "growthPercent": 2.9
+   },
+   {
+    "year": 2024,
+    "growthPercent": 2.8
+   },
+   {
+    "year": 2025,
+    "growthPercent": 2.1
+   },
+   {
+    "year": 2026,
+    "growthPercent": 2.2
+   },
+   {
+    "year": 2027,
+    "growthPercent": 2.1
+   },
+   {
+    "year": 2028,
+    "growthPercent": 2
+   }
+  ]
+ }
+}

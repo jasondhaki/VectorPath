@@ -1,0 +1,9 @@
+O*NET-SOC Code	Element ID	Element Name	Scale ID	Data Value	N	Standard Error	Lower CI Bound	Upper CI Bound	Recommend Suppress	Not Relevant	Date	Domain Source
+11-1011.00	2.B.1.a	Social Perceptiveness	IM	4.12	8	0.1250	3.8800	4.3700	N	n/a	08/2023	Analyst
+11-1011.00	2.B.1.a	Social Perceptiveness	LV	4.25	8	0.1637	3.9292	4.5708	N	N	08/2023	Analyst
+11-1011.00	2.B.1.b	Coordination	IM	4.25	8	0.1637	3.9292	4.5708	N	n/a	08/2023	Analyst
+11-1011.00	2.B.1.b	Coordination	LV	4.88	8	0.2266	4.4309	5.3191	N	N	08/2023	Analyst
+47-2111.00	2.B.1.a	Social Perceptiveness	IM	2.88	8	0.1250	2.6300	3.1200	N	n/a	08/2022	Analyst
+47-2111.00	2.B.1.a	Social Perceptiveness	LV	3.12	8	0.1250	2.8800	3.3700	N	N	08/2022	Analyst
+47-2111.00	2.B.1.b	Coordination	IM	3.12	8	0.1250	2.8800	3.3700	N	n/a	08/2022	Analyst
+47-2111.00	2.B.1.b	Coordination	LV	3.75	8	0.1637	3.4292	4.0708	N	N	08/2022	Analyst
