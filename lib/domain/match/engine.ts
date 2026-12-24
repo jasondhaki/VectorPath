@@ -145,19 +145,19 @@ export function matchRole(ctx: MatchContext, role: RefRole): RoleMatch | null {
   return outcome.kind === "scored" ? { role, result: outcome.result, workload } : null;
 }
 
-export interface MatchSet { matches: ReadonlyMap<string, RoleMatch>; candidates: RankCandidate[] }
+/** Scores a role the first time it is asked for. Scoring all 910 up front froze phones for over a second per change. */
+export interface MatchSet { matches: { get(soc: string): RoleMatch | undefined } }
 
-export function matchAll(ctx: MatchContext): MatchSet {
-  const matches = new Map<string, RoleMatch>();
-  const candidates: RankCandidate[] = [];
-  const years = new Map(ctx.profile.roles.map((r) => [r.soc, r.years]));
-  for (const role of ctx.ref.roles.values()) {
-    const m = matchRole(ctx, role);
-    if (!m) continue;
-    matches.set(role.soc, m);
-    candidates.push({ result: m.result, minorGroup: role.minorGroup, sector: role.sector, green: role.green, heldConfirmedYears: years.get(role.soc) ?? null });
-  }
-  return { matches, candidates };
+export function createMatches(ctx: MatchContext): MatchSet {
+  const cache = new Map<string, RoleMatch | undefined>();
+  const get = (soc: string) => {
+    if (!cache.has(soc)) {
+      const role = ctx.ref.roles.get(soc);
+      cache.set(soc, (role && matchRole(ctx, role)) ?? undefined);
+    }
+    return cache.get(soc);
+  };
+  return { matches: { get } };
 }
 
 export const REUSE_THRESHOLD = 0.5;
@@ -176,11 +176,9 @@ export function rankFor(ctx: MatchContext, set: MatchSet): RankOutput {
   const { ref, profile } = ctx;
   const { minZone, fields, reuseSkills, greenOnly } = profile.preferences;
   const mine = strengths(ref, profile);
-  const held = new Set(profile.roles.map((r) => r.soc));
-  const candidates = set.candidates.filter((c) => {
-    const role = ref.roles.get(c.result.soc);
-    if (!role) return false;
-    if (held.has(role.soc)) return true;
+  const years = new Map(profile.roles.map((r) => [r.soc, r.years]));
+  const visible = (role: RefRole): boolean => {
+    if (years.has(role.soc)) return true;
     if (minZone !== null && (role.zone === null || role.zone < minZone)) return false;
     if (fields.length > 0 && !fields.includes(role.majorGroup)) return false;
     if (reuseSkills && mine.size > 0) {
@@ -188,7 +186,13 @@ export function rankFor(ctx: MatchContext, set: MatchSet): RankOutput {
       if (shared / mine.size < REUSE_THRESHOLD) return false;
     }
     return true;
-  });
+  };
+  // Filter before scoring: a score depends only on its own role, so the ranking is the same and far cheaper.
+  const candidates: RankCandidate[] = [];
+  for (const role of ref.roles.values()) {
+    const m = visible(role) ? set.matches.get(role.soc) : undefined;
+    if (m) candidates.push({ result: m.result, minorGroup: role.minorGroup, sector: role.sector, green: role.green, heldConfirmedYears: years.get(role.soc) ?? null });
+  }
   return rankRoles(candidates, { greenOnly });
 }
 export const planFor = (m: RoleMatch): PhasePlan => packPhases(m.workload);

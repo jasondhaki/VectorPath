@@ -5,7 +5,7 @@ import { z } from "zod";
 import macroJson from "@/data/reference/macro.json";
 import personasJson from "@/data/personas/demo.json";
 import titlesJson from "@/data/reference/role-titles.json";
-import { createContext, MacroFileSchema, matchAll, ProfileSchema, rankFor, type Profile } from "@/lib/domain/match/engine";
+import { createContext, MacroFileSchema, createMatches, ProfileSchema, rankFor, type Profile } from "@/lib/domain/match/engine";
 import { CoreFileSchema, decodeReference, type Reference } from "@/lib/domain/match/reference";
 import { enumeratePaths, selectRoutes } from "@/lib/domain/paths/search";
 
@@ -28,7 +28,7 @@ export function landingPreview() {
   const ref = reference();
   return PERSONAS.map((persona) => {
     const ctx = createContext(ref, MACRO, persona);
-    const set = matchAll(ctx);
+    const set = createMatches(ctx);
     const { ranked } = rankFor(ctx, set);
     const socs = ranked.map((r) => r.candidate.result.soc);
     const green = new Set([...ref.roles.values()].filter((r) => r.green).map((r) => r.soc));

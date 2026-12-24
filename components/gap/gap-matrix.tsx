@@ -40,11 +40,13 @@ export function GapMatrix({ refData, requirements, coverages, workload }: Props)
             <tbody>
               {rows.map(({ r, c }) => {
                 const h = hours.get(r.id) ?? 0;
+                const you = levelWord(c.effective * r.requiredLevel);
+                const needed = levelWord(r.requiredLevel);
                 return (
                   <tr key={r.id} className="border-b border-border">
                     <th scope="row" className="py-2.5 pr-3 font-medium">{refData.skills.get(r.id)?.name ?? r.id}</th>
-                    <td className="py-2.5 pr-3 text-foreground-secondary max-sm:hidden">{levelWord(c.effective * r.requiredLevel)}</td>
-                    <td className="py-2.5 pr-3 text-foreground-secondary max-sm:hidden">{levelWord(r.requiredLevel)}</td>
+                    <td className="py-2.5 pr-3 text-foreground-secondary max-sm:hidden">{you}</td>
+                    <td className="py-2.5 pr-3 text-foreground-secondary max-sm:hidden">{you === needed && c.state !== "have" ? `${needed} (higher)` : needed}</td>
                     <td className="py-2.5 pr-3"><StateTag state={c.state} /></td>
                     <td className="py-2.5 text-right tabular-nums text-foreground-secondary">{h > 0 ? formatHours(h) : "None"}</td>
                   </tr>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { EmptyState } from "@/components/shared/empty-state";
 import { ErrorState } from "@/components/shared/error-state";
@@ -9,7 +9,7 @@ import { LoadingState, stateActionClass, stateSecondaryActionClass } from "@/com
 import { ProfileControls } from "@/components/workspace/profile-controls";
 import { rememberProfile, saveProfile, useBrowserProfile } from "@/components/workspace/profile-store";
 import { useReference } from "@/components/workspace/use-reference";
-import { createContext as createMatchContext, matchAll, rankFor, type MacroFile, type MatchContext, type MatchSet, type Profile } from "@/lib/domain/match/engine";
+import { createContext as createMatchContext, createMatches, rankFor, type MacroFile, type MatchContext, type MatchSet, type Profile } from "@/lib/domain/match/engine";
 import type { RankOutput } from "@/lib/domain/scoring/rank";
 
 interface Workspace {
@@ -39,8 +39,10 @@ export function WorkspaceProvider({ profileId, demo, macro, children }: Props) {
   const profile = useMemo(() => (demo ? { ...demo, ...preview } : (own ?? null)), [demo, preview, own]);
   const ref = reference.status === "ready" ? reference.ref : null;
 
-  const ctx = useMemo(() => (ref && profile ? createMatchContext(ref, macro, profile) : null), [ref, macro, profile]);
-  const set = useMemo(() => (ctx ? matchAll(ctx) : null), [ctx]);
+  // Scores follow a moment behind, so the control someone just changed repaints first.
+  const scored = useDeferredValue(profile);
+  const ctx = useMemo(() => (ref && scored ? createMatchContext(ref, macro, scored) : null), [ref, macro, scored]);
+  const set = useMemo(() => (ctx ? createMatches(ctx) : null), [ctx]);
   const ranking = useMemo(() => (ctx && set ? rankFor(ctx, set) : null), [ctx, set]);
 
   const update = (patch: Partial<Profile>) => {

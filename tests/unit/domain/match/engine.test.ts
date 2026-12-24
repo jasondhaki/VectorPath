@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compareJob, createContext, demandInput, MacroFileSchema, matchAll, ProfileSchema, rankFor, resolveSkills, type Profile } from "@/lib/domain/match/engine";
+import { compareJob, createContext, demandInput, MacroFileSchema, createMatches, ProfileSchema, rankFor, resolveSkills, type Profile } from "@/lib/domain/match/engine";
 import { CoreFileSchema, decodeReference } from "@/lib/domain/match/reference";
 import { matchText } from "@/lib/domain/match/text-match";
 import { enumeratePaths, PATH_LIMITS, selectRoutes } from "@/lib/domain/paths/search";
@@ -13,7 +13,7 @@ const personas = ProfileSchema.array().parse((json("data/personas/demo.json") as
 const kamal = personas.find((p) => p.id === "technician-chattogram") as Profile;
 const run = (p: Profile) => {
   const ctx = createContext(ref, macro, p);
-  const set = matchAll(ctx);
+  const set = createMatches(ctx);
   return { ctx, set, ranking: rankFor(ctx, set) };
 };
 
